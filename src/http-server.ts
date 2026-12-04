@@ -6,6 +6,8 @@ import { LegacyEdgeClient } from "./legacy-client.js";
 import { JwksAccessTokenVerifier } from "./jwt-verifier.js";
 import { ForgeStudioCatalogClient } from "./forge-catalog-client.js";
 import { CodeMonsterBridgeClient } from "./code-monster-client.js";
+import { ComplianceBuddyClient } from "./compliance-client.js";
+import { FileComplianceReceiptSink } from "./compliance-receipts.js";
 
 const port=Number(process.env.PORT ?? "8787");
 const baseUrl=requiredUrl("MCP_PUBLIC_BASE_URL");
@@ -53,6 +55,26 @@ const codeMonster=codeMonsterConfigured===3?new CodeMonsterBridgeClient({
   baseUrl:process.env.MGR_CODE_MONSTER_URL!,
   secret:Buffer.from(process.env.MGR_CODE_MONSTER_BRIDGE_SECRET_BASE64!,"base64")
 }):undefined;
+// Optional Compliance Buddy bridge family: Apex -> this MCP edge -> Compliance
+// Buddy. URL, bridge key and allowed tenant (the office) are configured
+// together, like the other bridges; the key is a service credential and never
+// enters tool arguments or logs. Every note-generation call leaves a receipt
+// in the append-only JSONL sink. The note write intentionally has NO approval
+// resolver here: compliance_generate_note fails closed until an independent
+// durable owner-approval authority has been connected and tested (same
+// posture as Code Monster repair.stage above).
+const complianceConfigured=[process.env.COMPLIANCE_BUDDY_URL,
+  process.env.BRIDGE_KEY,process.env.COMPLIANCE_BUDDY_TENANT_ID].filter(Boolean).length;
+if(complianceConfigured!==0 && complianceConfigured!==3){
+  throw new Error("Compliance Buddy bridge requires COMPLIANCE_BUDDY_URL, BRIDGE_KEY and COMPLIANCE_BUDDY_TENANT_ID together");
+}
+const compliance=complianceConfigured===3?new ComplianceBuddyClient({
+  baseUrl:process.env.COMPLIANCE_BUDDY_URL!,
+  bridgeKey:process.env.BRIDGE_KEY!,
+  ...(process.env.COMPLIANCE_BUDDY_TIMEOUT_MS?{timeoutMs:Number(process.env.COMPLIANCE_BUDDY_TIMEOUT_MS)}:{})
+}):undefined;
+const complianceReceiptSink=compliance?new FileComplianceReceiptSink(
+  process.env.COMPLIANCE_RECEIPT_PATH ?? ".local/compliance-receipts.jsonl"):undefined;
 const mcp=createAuthorizedMgrMcpHttpHandler({
   verifier,
   resourceAudience,
@@ -60,7 +82,9 @@ const mcp=createAuthorizedMgrMcpHttpHandler({
   resourceMetadataUrl,
   legacy,
   ...(forge?{forge,forgeAllowedTenantId:process.env.MGR_FORGE_TENANT_ID!}:{}),
-  ...(codeMonster?{codeMonster,codeMonsterAllowedTenantId:process.env.MGR_CODE_MONSTER_TENANT_ID!}:{})
+  ...(codeMonster?{codeMonster,codeMonsterAllowedTenantId:process.env.MGR_CODE_MONSTER_TENANT_ID!}:{}),
+  ...(compliance?{compliance,complianceAllowedTenantId:process.env.COMPLIANCE_BUDDY_TENANT_ID!,
+    ...(complianceReceiptSink?{complianceReceiptSink}:{})}:{})
 });
 const metadata=buildProtectedResourceMetadata({
   resource:resourceAudience,

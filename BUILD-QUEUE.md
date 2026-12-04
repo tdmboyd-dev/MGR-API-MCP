@@ -123,3 +123,10 @@ Research packet: research/BEAST-SMARTWIZ-OMNIROUTE-VOICEBOX-FREEBUF-SERVERBYT-20
 - [ ] Real authenticated hosted ChatGPT/Rare account session, durable external approval resolver, secure private network/HTTPS service, service key provisioning and revocation tests; no existing live endpoint is claimed.
 - [ ] Real model provider execution, independent v2 signed evidence and production campaigns per 14 MGR repos; do not promote test-fixture evidence.
 
+
+## December 4, 2026 — Compliance Buddy bridge
+
+- [x] Add the `compliance_*` MCP tool family (`compliance_analyze_return`, `compliance_generate_note`, `compliance_get_return_record`) + `ComplianceBuddyClient` behind `COMPLIANCE_BUDDY_URL`/`BRIDGE_KEY`/`COMPLIANCE_BUDDY_TENANT_ID` config, per register §3.7 R-B1–B3: verified-token tenant binding, privacy-firewall screening of every outbound payload, fail-closed note writes with a receipt on every call. Local tests 103/103; stand-in-upstream half-proof in `scripts/verify-compliance-bridge.mjs`.
+- [ ] Joined proof against the real MGR Compliance Buddy service (`/api/bridge/compliance/analyze|note|record/:returnId`) and a note landing on a real Apex return; no stand-in evidence counts for this.
+- [ ] Connect an independent durable owner-approval authority to the `ComplianceApprovalResolver` port in deployment; the port ships unconnected and note generation fails closed until then.
+- [ ] Hosted deployment config (real `COMPLIANCE_BUDDY_URL`/`BRIDGE_KEY` provisioning, key rotation/revocation test) when the bridge is deployed.
