@@ -449,6 +449,16 @@
         "transmittedProjectionSha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "requestedChecks": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
         }
       },
       "required": [
@@ -487,6 +497,11 @@
                 {
                   "required": [
                     "transmittedProjectionSha256"
+                  ]
+                },
+                {
+                  "required": [
+                    "requestedChecks"
                   ]
                 }
               ]

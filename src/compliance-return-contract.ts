@@ -59,6 +59,8 @@ export interface BoundComplianceRequest {
   source: ComplianceReturnBinding;
   /** Present for analyze/note; omitted for a record read. */
   projection?: ComplianceProjection;
+  /** Existing requested check selection; omitted means native policy default. */
+  requestedChecks?: string[];
   /** Hash of exact post-firewall projection received by Buddy. A redaction
    * must not rewrite protected identity/source metadata. */
   transmittedProjectionSha256?: string;
