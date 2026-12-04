@@ -93,3 +93,12 @@ The executable shared-edge foundation passed the consolidated GitHub CI batch af
 Added the current resume record and boot pointer; preserved the existing queue and research manifests. Corrected the stale research-only HANDOFF statement using the inspected source and the existing September 29 implementation record.
 
 Local documentation integrity: 130 checks, zero failures before this scorecard/receipt append; see evidence/continuity-integrity-2026-09-29.json for exact scope. No assistant runtime, upstream SDK suite, private-original hash restoration, hosted MCP, live provider or production deployment was verified by this batch. Product completion remains unassessed. The original windows' evidence-transfer packets remain pending.
+
+
+## December 4 — compliance transport custody correction
+
+Existing client now applies one deadline to fetch and the full streamed body; rejects invalid content length, non-JSON, malformed/fatal UTF-8 and oversized streamed bodies; cancels readers and late fetch responses. No raw upstream body or network exception becomes a public diagnostic. A note request interrupted after dispatch reports UNKNOWN_EXTERNAL_STATE and is never automatically retried. Non-2xx valid JSON is a fixed UPSTREAM_REJECTED diagnostic. Existing MCP authority/approval ports and source protocol remain unchanged.
+
+Local evidence:12/12 actual client tests,0 skips/failures (controlled fetch/stream inputs; no real Buddy). Focused strict TypeScript check passes after correcting the TS6 invocation with explicit --ignoreConfig/--types node; first invocation errors are retained as check setup failure, not ignored source qualification. Research integrity179/179 after restoring the sparse-checkout research directory; initial6 missing-link errors were sparse omissions, not deleted source.
+
+This is a bounded transport repair. Installed SDK2.4.0 differs from manifest2.1.0; no install or claim of full lock-matched MCP regression. Versioned request/response exact binding, immutable note persistence, genuine protected Hub enrollment and actual joined SQL/runtime proof remain the active next work; the v1 arbitrary-object success boundary has not been relabeled verified. No real credentials, hosted configuration or provider calls.

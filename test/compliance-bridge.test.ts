@@ -238,7 +238,7 @@ test("upstream rejection and outage propagate honestly on analyze; no output is 
   assert.equal(rejected.accepted, false);
   assert.equal(rejected.state, "UPSTREAM_REJECTED");
   assert.equal(rejected.status, 403);
-  assert.match(String(rejected.reason), /invalid bridge key/);
+  assert.equal(rejected.reason, "Compliance Buddy rejected the request (HTTP 403)");
 
   const down = new ComplianceBuddyClient({
     baseUrl: "https://buddy.example/", bridgeKey: BRIDGE_KEY,

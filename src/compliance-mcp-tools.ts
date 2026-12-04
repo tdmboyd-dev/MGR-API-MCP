@@ -120,7 +120,7 @@ function upstreamFailure(error: unknown): Record<string, unknown> {
     return { accepted: false, state: error.state, status: error.status, reason: error.message };
   }
   return { accepted: false, state: "SOURCE_UNAVAILABLE", status: 0,
-    reason: error instanceof Error ? error.message : "Compliance Buddy request failed" };
+    reason: "Compliance Buddy request could not be completed" };
 }
 
 export async function callComplianceAnalyzeReturn(

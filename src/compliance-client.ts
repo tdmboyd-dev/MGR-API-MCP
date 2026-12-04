@@ -39,7 +39,7 @@ const MAX_RESPONSE = 262_144;
 
 export class ComplianceBuddyError extends Error {
   constructor(
-    public readonly state: "SOURCE_UNAVAILABLE" | "UPSTREAM_REJECTED",
+    public readonly state: "SOURCE_UNAVAILABLE" | "UPSTREAM_REJECTED" | "UNKNOWN_EXTERNAL_STATE",
     public readonly status: number,
     message: string,
   ) {
@@ -115,54 +115,83 @@ export class ComplianceBuddyClient {
       if (Buffer.byteLength(body, "utf8") > MAX_BODY) throw new Error("Compliance Buddy request exceeds payload limit");
     }
 
-    let response: Response;
+    // A write may have reached Buddy before a network/body failure. Never
+    // label that outcome safe to replay or echo an upstream exception/body.
+    const controller = new AbortController();
+    let timedOut = false;
+    let response: Response | undefined;
+    let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+    let deadlineReject!: (reason: Error) => void;
+    const deadline = new Promise<never>((_, reject) => { deadlineReject = reject; });
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+      deadlineReject(new Error("Compliance Buddy deadline exceeded"));
+    }, this.timeoutMs);
+    const bounded = <T>(operation: Promise<T>): Promise<T> => Promise.race([operation, deadline]);
+    const failure = (message: string): ComplianceBuddyError => new ComplianceBuddyError(
+      method === "POST" && path === "/api/bridge/compliance/note"
+        ? "UNKNOWN_EXTERNAL_STATE" : "SOURCE_UNAVAILABLE",
+      response?.status ?? 0, message,
+    );
     try {
-      response = await this.fetcher(endpoint, {
+      const received: Response = await bounded(this.fetcher(endpoint, {
         method,
         redirect: "error",
-        signal: AbortSignal.timeout(this.timeoutMs),
+        signal: controller.signal,
         headers: {
           "content-type": "application/json",
           "x-bridge-key": this.bridgeKey,
         },
         ...(body ? { body } : {}),
-      });
-    } catch (error) {
-      throw new ComplianceBuddyError("SOURCE_UNAVAILABLE", 0,
-        `Compliance Buddy unreachable: ${error instanceof Error ? error.message : String(error)}`.slice(0, 300));
-    }
-
-    const contentLength = Number(response.headers.get("content-length") ?? "0");
-    if (contentLength > MAX_RESPONSE) {
-      throw new ComplianceBuddyError("SOURCE_UNAVAILABLE", response.status, "oversized downstream response");
-    }
-    const chunks: Buffer[] = [];
-    let size = 0;
-    if (response.body) {
-      for await (const chunk of response.body) {
-        const bytes = Buffer.from(chunk);
-        size += bytes.length;
-        if (size > MAX_RESPONSE) {
-          throw new ComplianceBuddyError("SOURCE_UNAVAILABLE", response.status, "oversized downstream response");
+      }).then(lateResponse => {
+        if (controller.signal.aborted) {
+          void lateResponse.body?.cancel().catch(() => {});
+          throw new Error("Compliance Buddy deadline exceeded");
         }
-        chunks.push(bytes);
+        return lateResponse;
+      }));
+      response = received;
+      const length = received.headers.get("content-length");
+      if (length !== null && (!/^\d+$/.test(length) || !Number.isSafeInteger(Number(length)) || Number(length) > MAX_RESPONSE)) {
+        throw failure("Compliance Buddy response length is invalid or exceeds the limit");
       }
+      if (!/^application\/json(?:\s*;|$)/i.test(received.headers.get("content-type") ?? "")) {
+        throw failure("Compliance Buddy response is not JSON");
+      }
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      if (received.body) {
+        reader = received.body.getReader();
+        while (true) {
+          const part = await bounded(reader.read());
+          if (part.done) break;
+          size += part.value.byteLength;
+          if (size > MAX_RESPONSE) throw failure("Compliance Buddy response exceeds the limit");
+          chunks.push(part.value);
+        }
+      }
+      let data: unknown;
+      try { data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks))); }
+      catch { throw failure("Compliance Buddy response is invalid JSON or UTF-8"); }
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw failure("Compliance Buddy response is not an object");
+      }
+      if (!received.ok) {
+        throw new ComplianceBuddyError("UPSTREAM_REJECTED", received.status,
+          `Compliance Buddy rejected the request (HTTP ${received.status})`);
+      }
+      return data as Record<string, unknown>;
+    } catch (error) {
+      if (error instanceof ComplianceBuddyError) throw error;
+      throw failure(timedOut ? "Compliance Buddy response deadline exceeded"
+        : "Compliance Buddy request or response could not be completed");
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+      // Cancellation is best effort and must not extend the request deadline.
+      if (reader) { void reader.cancel().catch(() => {}); reader.releaseLock(); }
+      else if (response?.body) { void response.body.cancel().catch(() => {}); }
     }
-    let data: unknown;
-    try { data = JSON.parse(Buffer.concat(chunks).toString("utf8")); }
-    catch {
-      throw new ComplianceBuddyError(response.ok ? "SOURCE_UNAVAILABLE" : "UPSTREAM_REJECTED",
-        response.status, "invalid downstream response");
-    }
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new ComplianceBuddyError(response.ok ? "SOURCE_UNAVAILABLE" : "UPSTREAM_REJECTED",
-        response.status, "invalid downstream message");
-    }
-    if (!response.ok) {
-      const upstreamError = (data as Record<string, unknown>).error;
-      throw new ComplianceBuddyError("UPSTREAM_REJECTED", response.status,
-        typeof upstreamError === "string" ? upstreamError.slice(0, 300) : `Compliance Buddy request denied (HTTP ${response.status})`);
-    }
-    return data as Record<string, unknown>;
   }
 }
