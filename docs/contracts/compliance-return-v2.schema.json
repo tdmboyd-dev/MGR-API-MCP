@@ -1,0 +1,811 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mgr:compliance:return:v2",
+  "$comment": "Proposed coordinated contract definition, not a deployed/qualified capability. Envelope schema validation is necessary but not sufficient: exact principal/source/hash/current-authority/canonical-note/policy coverage invariants remain mandatory. JSON number presence is reported source data, not proof of tax law or external verification.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "actorId",
+        "tenantId",
+        "audience"
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceSystem": {
+          "const": "mgr-elite-hub"
+        },
+        "enrollmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "hubActorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "hubOrganizationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "returnId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "taxYear": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 9999
+        },
+        "snapshotSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "projectionSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "sourceSystem",
+        "enrollmentId",
+        "hubActorId",
+        "hubOrganizationId",
+        "returnId",
+        "clientId",
+        "taxYear",
+        "revision",
+        "snapshotSha256",
+        "projectionSha256"
+      ]
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "taxpayer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "filingStatus": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "taxYear": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 9999
+            },
+            "taxpayerName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "filingStatus": {
+              "enum": [
+                "single",
+                "married_joint",
+                "married_separate",
+                "head_of_household",
+                "qualifying_widow"
+              ]
+            },
+            "agi": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "totalIncome": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "wages": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "investmentIncome": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "selfEmploymentIncome": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "dependents": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "relationship": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "monthsLived": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 12
+                  },
+                  "age": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 125
+                  },
+                  "hasSSN": {
+                    "type": "boolean"
+                  },
+                  "ssnLast4": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}$"
+                  },
+                  "qualifiesForCTC": {
+                    "type": "boolean"
+                  },
+                  "qualifiesForEIC": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "credits": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "eicClaimed": {
+                  "type": "boolean"
+                },
+                "ctcClaimed": {
+                  "type": "boolean"
+                },
+                "aotcClaimed": {
+                  "type": "boolean"
+                },
+                "eicAmount": {
+                  "type": "number",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ctcAmount": {
+                  "type": "number",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "aotcAmount": {
+                  "type": "number",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": []
+            },
+            "scheduleC": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "businessName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "grossReceipts": {
+                      "type": "number",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "totalExpenses": {
+                      "type": "number",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "netProfit": {
+                      "type": "number",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "hasCashBusiness": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": []
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "priorEicDenied": {
+              "type": "boolean"
+            },
+            "form8862Filed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "taxYear",
+            "taxpayerName",
+            "filingStatus"
+          ]
+        },
+        "interviewRecord": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "interviewDate": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "conductedBy": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "how": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "answer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "how": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "when": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "fromWhom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer"
+                ]
+              }
+            },
+            "documentsReliedOn": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": []
+        },
+        "preparer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "ptin": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      },
+      "required": [
+        "taxpayer",
+        "facts"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "mgr.compliance.return.v2"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "enum": [
+            "analyze",
+            "generate_note",
+            "get_record"
+          ]
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "source": {
+          "$ref": "#/$defs/binding"
+        },
+        "projection": {
+          "$ref": "#/$defs/projection"
+        },
+        "transmittedProjectionSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "protocol",
+        "requestId",
+        "operation",
+        "principal",
+        "source"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "analyze",
+                  "generate_note"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "projection",
+              "transmittedProjectionSha256"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "projection"
+                  ]
+                },
+                {
+                  "required": [
+                    "transmittedProjectionSha256"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "mgr.compliance.return.v2"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "enum": [
+            "analyze",
+            "generate_note",
+            "get_record"
+          ]
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "source": {
+          "$ref": "#/$defs/binding"
+        },
+        "transmittedProjectionSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "review_required",
+            "not_found"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "checkId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "outcome": {
+                "enum": [
+                  "not_checked",
+                  "reported",
+                  "checked",
+                  "not_applicable"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "info",
+                  "warning",
+                  "block"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "evidenceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                }
+              },
+              "policyReferences": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                }
+              }
+            },
+            "required": [
+              "checkId",
+              "outcome",
+              "severity",
+              "message",
+              "evidenceReferences",
+              "policyReferences"
+            ]
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policyRevision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "requestedChecks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "checkedChecks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "notCheckedChecks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          },
+          "required": [
+            "policyRevision",
+            "requestedChecks",
+            "checkedChecks",
+            "notCheckedChecks"
+          ]
+        },
+        "filingClearance": {
+          "enum": [
+            "not_evaluated",
+            "blocked",
+            "review_required",
+            "cleared"
+          ]
+        },
+        "note": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "receipt": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "recordId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "recordSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "storedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "backend": {
+                  "enum": [
+                    "prisma",
+                    "file"
+                  ]
+                }
+              },
+              "required": [
+                "recordId",
+                "recordSha256",
+                "storedAt",
+                "backend"
+              ]
+            },
+            "record": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "receipt",
+            "record"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "requestId",
+        "operation",
+        "principal",
+        "source",
+        "state",
+        "findings",
+        "coverage",
+        "filingClearance"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "generate_note"
+              },
+              "state": {
+                "const": "completed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "filingClearance": {
+                "const": "cleared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "note"
+            ],
+            "properties": {
+              "state": {
+                "const": "completed"
+              },
+              "coverage": {
+                "properties": {
+                  "notCheckedChecks": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "mgr.compliance.return.v2"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "accepted": {
+          "const": false
+        },
+        "code": {
+          "enum": [
+            "INVALID_REQUEST",
+            "ENROLLMENT_REQUIRED",
+            "FORBIDDEN",
+            "SOURCE_UNAVAILABLE",
+            "SOURCE_MISMATCH",
+            "APPROVAL_UNAVAILABLE",
+            "APPROVAL_DENIED",
+            "REQUEST_CONFLICT",
+            "UPSTREAM_REJECTED",
+            "PERSISTENCE_FAILED",
+            "UNKNOWN_EXTERNAL_STATE",
+            "INTEGRITY_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "reconciliationRequired": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "protocol",
+        "requestId",
+        "accepted",
+        "code",
+        "message",
+        "reconciliationRequired"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "UNKNOWN_EXTERNAL_STATE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reconciliationRequired": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
