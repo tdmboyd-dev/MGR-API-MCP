@@ -95,7 +95,7 @@ Added the current resume record and boot pointer; preserved the existing queue a
 Local documentation integrity: 130 checks, zero failures before this scorecard/receipt append; see evidence/continuity-integrity-2026-09-29.json for exact scope. No assistant runtime, upstream SDK suite, private-original hash restoration, hosted MCP, live provider or production deployment was verified by this batch. Product completion remains unassessed. The original windows' evidence-transfer packets remain pending.
 
 
-## December 4 — compliance transport custody correction
+## December 4 - compliance transport custody correction
 
 Existing client now applies one deadline to fetch and the full streamed body; rejects invalid content length, non-JSON, malformed/fatal UTF-8 and oversized streamed bodies; cancels readers and late fetch responses. No raw upstream body or network exception becomes a public diagnostic. A note request interrupted after dispatch reports UNKNOWN_EXTERNAL_STATE and is never automatically retried. Non-2xx valid JSON is a fixed UPSTREAM_REJECTED diagnostic. Existing MCP authority/approval ports and source protocol remain unchanged.
 

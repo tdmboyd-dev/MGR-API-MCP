@@ -160,7 +160,7 @@ Dated history preserved in `docs/history/`. Current status is above.
 - **Open gate:** the real joined proof — this bridge calling the actual MGR Compliance Buddy service and a note landing on a real Apex return — has NOT been run here. The stand-in upstream is not Compliance Buddy. No hosted deployment is claimed.
 
 
-## December 4 � compliance transport custody correction
+## December 4 - compliance transport custody correction
 
 Existing client now applies one deadline to fetch and the full streamed body; rejects invalid content length, non-JSON, malformed/fatal UTF-8 and oversized streamed bodies; cancels readers and late fetch responses. No raw upstream body or network exception becomes a public diagnostic. A note request interrupted after dispatch reports UNKNOWN_EXTERNAL_STATE and is never automatically retried. Non-2xx valid JSON is a fixed UPSTREAM_REJECTED diagnostic. Existing MCP authority/approval ports and source protocol remain unchanged.
 
