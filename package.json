@@ -11,6 +11,7 @@
     "start:http": "tsx src/http-server.ts",
     "verify:remote-boundary": "node scripts/verify-remote-boundary.mjs",
     "verify:mcp-client": "node scripts/verify-mcp-client.mjs",
+    "verify:compliance-bridge": "node --import tsx scripts/verify-compliance-bridge.mjs",
     "verify:oauth-provider": "node scripts/verify-oauth-provider.mjs",
     "verify:openai-mcp": "node scripts/verify-openai-remote-mcp.mjs",
     "verify:hosted-artifacts": "node --check scripts/verify-oauth-provider.mjs && node --check scripts/verify-openai-remote-mcp.mjs && node --check scripts/verify-mcp-client.mjs",

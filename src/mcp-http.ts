@@ -6,6 +6,9 @@ import type { CreationOSClient } from "./creation-client.js";
 import type { ForgeCatalogClient } from "./forge-catalog-client.js";
 import type { CodeMonsterBridgeClient } from "./code-monster-client.js";
 import type { CodeMonsterApprovalResolver } from "./code-monster-mcp-tools.js";
+import type { ComplianceBuddyClient } from "./compliance-client.js";
+import type { ComplianceApprovalResolver } from "./compliance-mcp-tools.js";
+import type { ComplianceReceiptSink } from "./compliance-receipts.js";
 
 export interface AuthorizedMgrMcpHttpOptions {
   verifier:AccessTokenVerifier;
@@ -19,6 +22,10 @@ export interface AuthorizedMgrMcpHttpOptions {
   codeMonster?:CodeMonsterBridgeClient;
   codeMonsterAllowedTenantId?:string;
   codeMonsterApprovalResolver?:CodeMonsterApprovalResolver;
+  compliance?:ComplianceBuddyClient;
+  complianceAllowedTenantId?:string;
+  complianceApprovalResolver?:ComplianceApprovalResolver;
+  complianceReceiptSink?:ComplianceReceiptSink;
 }
 
 export async function authorizeAndBindMcpRequest(
@@ -90,6 +97,14 @@ export function createAuthorizedMgrMcpHttpHandler(options:AuthorizedMgrMcpHttpOp
           codeMonster:CodeMonsterBridgeClient;
           approvalResolver?:CodeMonsterApprovalResolver;
         };
+        compliance?:{
+          auth:typeof authResult.auth;
+          resourceAudience:string;
+          allowedTenantId:string;
+          compliance:ComplianceBuddyClient;
+          approvalResolver?:ComplianceApprovalResolver;
+          receiptSink?:ComplianceReceiptSink;
+        };
       }={
         legacy:{
           auth:authResult.auth,
@@ -119,6 +134,16 @@ export function createAuthorizedMgrMcpHttpHandler(options:AuthorizedMgrMcpHttpOp
           codeMonster:options.codeMonster,
           allowedTenantId:options.codeMonsterAllowedTenantId,
           ...(options.codeMonsterApprovalResolver?{approvalResolver:options.codeMonsterApprovalResolver}:{})
+        };
+      }
+      if(options.compliance && options.complianceAllowedTenantId){
+        serverOptions.compliance={
+          auth:authResult.auth,
+          resourceAudience:options.resourceAudience,
+          compliance:options.compliance,
+          allowedTenantId:options.complianceAllowedTenantId,
+          ...(options.complianceApprovalResolver?{approvalResolver:options.complianceApprovalResolver}:{}),
+          ...(options.complianceReceiptSink?{receiptSink:options.complianceReceiptSink}:{})
         };
       }
       const handler=createMcpHandler(()=>createMgrMcpServer(serverOptions));
