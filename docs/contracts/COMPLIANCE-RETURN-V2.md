@@ -1,0 +1,42 @@
+# Existing compliance bridge: saved-return custody v2
+
+Contract status: frozen proposed transport/source boundary for coordinated implementation. Interfaces are in src/compliance-return-contract.ts. This definition is not an implemented or qualified route. Existing compliance_* family, OAuth/JWKS authorizer, configured Buddy service connection, privacy firewall, ComplianceApprovalResolver and receipt owner are retained. No second MCP server, approval engine, tax calculator, fee change or automatic enrollment.
+
+Source pins: API origin/main57bee632 (real bridge already merged), Buddy origin/mainbbbc559 (real facts/note/store routes already merged), Hub truth repairad0f2c27. Earlier local APIa917/Buddy3ea2 inspection missed newer fetched source; those missing-bridge claims are superseded. Generic Buddy /api/generate-notes still has unrelated unsafe boilerplate/swallowed writes; the new bridge uses a separate structured note owner with thrown persistence failures. Do not confuse these paths.
+
+## Ownership and source binding
+
+1. MCP principal actor/tenant/audience comes from its existing verified token. No tool argument may override it.
+2. Hub owns explicit protected enrollment from that principal to Hub actor+organization. No email, EFIN, name, UUID equality or automatic user creation establishes enrollment. Revocation/current staff authority is checked during resolution and again at dispatch/publication. Absence denies.
+3. Hub's original NativeAuthorizationReturnSource/readNativePreparationScope resolves the actual saved return, client, year, revision and complete SHA. The Hub independently builds the original allowlisted compliance projection and its SHA; it cannot return the caller's SHA as proof. API compares expected revision/snapshot and projection checksum. Missing/mismatched source refuses, not a zero-filled return.
+4. Binding fields contain no names/TINs/secrets. API source resolver returns only this binding. Root owns the actual Hub resolver/auth/durable approval implementation. API/Buddy lane owns receiving, validation and native persistence.
+5. Only the existing first-party Buddy destination receives the screened projection. Existing privacy firewall applies; do not redact actor/tenant/binding into a different identity. Preserve original source projection SHA and post-firewall SHA separately. No external model destination, training, raw SSN, bank account, credentials or arbitrary document download.
+6. Existing facts schema is the initial projection allowlist (tax-year/status, explicit income/credit applicability, dependent relationship/residency/presence, ScheduleC source observations, interview provenance and hash references). Omitted/unknown stays omitted/unknown. No full return JSON, attachment bytes or inferred zero. Taxpayer display name may be a return-specific pseudonym; it is not verification evidence. Names/PTIN are not provider status. Final exact allowed keys are validated by the native source projection/receiver, not generic Record acceptance.
+
+## Approval, persistence, errors and retry
+
+- Keep genuine ComplianceApprovalResolver exact-action grant. Digest must cover operation, requestId, principal, full source binding, original/screened projection hashes and concrete arguments. A resolver lookup is not an arbitrary approved bool. Missing/expired/revoked/mismatched grant refuses before write.
+- Buddy must validate the service principal enrollment and exact versioned body, source year and projection hash. A parsed JSON object or HTTP200 is not acceptance. API validates full response identity/binding/hash/operation, not verbatim upstream authority.
+- A request ID is stable for one exact operation+principal+binding+input. Changed reuse is REQUEST_CONFLICT. Writes are immutable per saved revision; never overwrite the only prior source record. Reads request the exact binding; latest notes from another year/revision are not a substitute.
+- A completed note requires durable native transaction/write and independent readback of the exact record SHA and binding. Schema/storage unavailable is failure; no automatic silent Prisma→file production fallback. Explicit file mode remains labeled file, not PostgreSQL proof.
+- Unknown post-dispatch outcome is UNKNOWN_EXTERNAL_STATE, reconciliationRequired=true. Do not generate a new request ID, blindly retry a write or convert timeout to success. Reconcile exact original request/binding through native receipt state. Read-only retries retain identity and current authorization.
+- Other error codes are enumerated in the TS contract. Public diagnostics are fixed/bounded; upstream error bodies, private paths, keys and taxpayer facts are not returned/logged. Authorization and source mismatch are not automatic retry candidates.
+- filingClearance is preparation-compliance scope only. cleared requires complete qualified native policy coverage, no unknown/blocked findings, exact current saved source, valid authority and persisted bound note. Until that is actually implemented/proven, it remains not_evaluated/review_required/blocked. It never replaces taxpayer authorization, real IRS transport, PTIN/state verification or acknowledgment.
+
+## Complete repair map and verification gates
+
+| Owner | Confirmed gap in fetched source | Repair/proof |
+|---|---|---|
+| API | arbitrary Record responses forwarded as accepted; no snapshot/year/actor binding | Existing client/tool schema+post-await checks, exact v2 response/hash; wrong/foreign/stale/malformed receipts denied |
+| API | generic catch leaks upstream error; body timeout/chunk/UTF8 limits incomplete | Fixed diagnostics, total read deadline, fatal UTF8, cancellation cleanup |
+| API | note timeout called source unavailable, no exact native request replay contract | stable request+unknown-outcome reconciliation, no blind retry |
+| Buddy | source year defaults2025; omitted facts become zeros/false; unsupported determinations | preserve missing evidence, required actual year, source-qualified unknowns; no guessed tax-rule repair |
+| Buddy | file names sanitize IDs into collisions; no read identity/hash validation | collision-free original identity custody, corrupt/foreign/mismatched file refusal, legitimate old record recovery |
+| Buddy | Prisma/file overwrite latest tenant+return; no exact revision history | immutable revision/request records, unique exact replay/conflict, current original saved source readback |
+| Buddy | service key lacks scoped actor/source enrollment | existing service auth plus protected external principal enrollment, deny missing/foreign/revoked |
+| Hub | no original saved-source bridge resolver or durable approval port | root-owned original source+staff/office auth, exact projection/hash, durable grants and notes linkage |
+| Hub | no genuine server transmit verdict consumer | root-owned real filing reservation hook, same stored ZIP/source, fail closed/stale invalidation |
+
+Tests: malformed/missing/foreign principal and source, year/revision/projection drift, removed authority during await, unknown fields, oversized/fatalUTF8/deadline, HTTP200denial, missing storage, collision IDs, corrupt/mismatched bytes, write failure, exact replay/changed replay/concurrent/restart, actual database restore/readback and actual shared MCP→Buddy→Hub-bound receipt. Synthetic local accounts are explicitly labeled. No provider or production claim from local checks.
+
+Reading status: complete Hub service/dashboard/direct consumer closure; complete current API compliance client/tools/receipts, exact registration hunks, authz/privacy/security; complete Buddy bridge auth/facts/noteRecord/store/routes/bridge-contract test and original notes/risk engines, full315-line research and WORK-STATE. Old main/history source was compared with fetched branches before outside edits. Full underlying returnAnalyzer/PDF parser/policy-source test group and remaining security transport closure are still being read before tax-analysis repairs; existing law/threshold claims are not adopted merely because they are in source.
