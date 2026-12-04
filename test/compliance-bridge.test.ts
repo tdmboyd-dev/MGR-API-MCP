@@ -65,7 +65,13 @@ async function startFakeBuddy() {
     }
     if (req.method === "POST" && req.url === "/api/bridge/compliance/analyze") res.end(JSON.stringify(analyzeResult));
     else if (req.method === "POST" && req.url === "/api/bridge/compliance/note") res.end(JSON.stringify(noteResult));
-    else if (req.method === "GET" && req.url === "/api/bridge/compliance/record/ret-2026-0001") res.end(JSON.stringify(recordResult));
+    else if (req.method === "GET" && req.url?.startsWith("/api/bridge/compliance/record/ret-2026-0001")) {
+      // Real Buddy contract: the record route is tenant-scoped and 400s
+      // without ?tenantId= (found by the R-E1 joined proof, 2026-12-04).
+      const tenantId = new URL(req.url, "http://fake").searchParams.get("tenantId");
+      if (tenantId !== "tenant-1") { res.statusCode = 400; res.end(JSON.stringify({ error: "tenantId query parameter is required" })); }
+      else res.end(JSON.stringify(recordResult));
+    }
     else { res.statusCode = 404; res.end(JSON.stringify({ error: "not found" })); }
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -106,7 +112,7 @@ test("fake upstream: analyze forwards token-bound tenant payload with bridge key
     assert.deepEqual(record.result, recordResult);
     assert.equal(fake.seen.length, 2);
     assert.equal(fake.seen[1]?.method, "GET");
-    assert.equal(fake.seen[1]?.url, "/api/bridge/compliance/record/ret-2026-0001");
+    assert.equal(fake.seen[1]?.url, "/api/bridge/compliance/record/ret-2026-0001?tenantId=tenant-1");
   } finally { await fake.close(); }
 });
 

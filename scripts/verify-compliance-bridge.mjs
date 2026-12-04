@@ -70,7 +70,12 @@ const buddy = createServer(async (req, res) => {
   }
   if (req.method === "POST" && req.url === "/api/bridge/compliance/analyze") res.end(JSON.stringify(analyzeResult));
   else if (req.method === "POST" && req.url === "/api/bridge/compliance/note") res.end(JSON.stringify(noteResult));
-  else if (req.method === "GET" && req.url === "/api/bridge/compliance/record/ret-2026-0001") res.end(JSON.stringify(recordResult));
+  else if (req.method === "GET" && req.url?.startsWith("/api/bridge/compliance/record/ret-2026-0001")) {
+    // Real Buddy contract: tenant-scoped record route, ?tenantId= required.
+    const tenantId = new URL(req.url, "http://standin").searchParams.get("tenantId");
+    if (tenantId !== TENANT) { res.statusCode = 400; res.end(JSON.stringify({ error: "tenantId query parameter is required" })); }
+    else res.end(JSON.stringify(recordResult));
+  }
   else { res.statusCode = 404; res.end(JSON.stringify({ error: "not found" })); }
 });
 await new Promise((resolve) => buddy.listen(0, "127.0.0.1", resolve));
@@ -205,7 +210,7 @@ try {
   assert.deepEqual(seen.map((r) => `${r.method} ${r.url}`), [
     "POST /api/bridge/compliance/analyze",
     "POST /api/bridge/compliance/note",
-    "GET /api/bridge/compliance/record/ret-2026-0001",
+    "GET /api/bridge/compliance/record/ret-2026-0001?tenantId=tenant-1",
   ]);
   assert(seen.every((r) => r.bridgeKey === BRIDGE_KEY), "every upstream call must carry the bridge key");
   assert.deepEqual(seen[0].body, { tenantId: TENANT, ...input }, "analyze payload must bind tenant from the token");

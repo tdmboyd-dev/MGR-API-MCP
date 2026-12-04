@@ -153,7 +153,7 @@ export async function callComplianceGetReturnRecord(
       privacy: { decision: "DENY", findingTypes: screened.findingTypes } };
   }
   try {
-    const result = await options.compliance.getReturnRecord(returnId);
+    const result = await options.compliance.getReturnRecord(returnId, options.auth.tenantId);
     return { accepted: true, state: "COMPLIANCE_RESPONSE",
       privacy: { decision: screened.decision, findingTypes: screened.findingTypes }, result };
   } catch (error) { return upstreamFailure(error); }

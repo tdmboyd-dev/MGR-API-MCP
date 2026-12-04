@@ -79,8 +79,14 @@ export class ComplianceBuddyClient {
     return this.request("POST", "/api/bridge/compliance/note", input);
   }
 
-  async getReturnRecord(returnId: string): Promise<Record<string, unknown>> {
-    return this.request("GET", `/api/bridge/compliance/record/${encodeURIComponent(returnId)}`);
+  async getReturnRecord(returnId: string, tenantId: string): Promise<Record<string, unknown>> {
+    // Buddy's record route is tenant-scoped: it requires the tenant as
+    // ?tenantId= (the token-bound tenant, never a caller-supplied value)
+    // and 400s without it. Found by the R-E1 joined proof, 2026-12-04.
+    return this.request(
+      "GET",
+      `/api/bridge/compliance/record/${encodeURIComponent(returnId)}?tenantId=${encodeURIComponent(tenantId)}`,
+    );
   }
 
   private async request(
