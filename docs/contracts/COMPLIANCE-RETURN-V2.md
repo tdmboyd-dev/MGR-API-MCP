@@ -49,3 +49,12 @@ Implementation: src/compliance-return-integrity.ts. Vectors: docs/contracts/comp
 These rules apply to v2 projection/record identity only. Existing Hub snapshot/authorization SHA retains its original server algorithm and bytes; never recompute it with this helper. Exact principal/binding validators reject changed/missing/extra fields and malformed identity/year/hashes but do not establish enrollment or authorization. A returned matching hash alone does not prove a policy check, saved note or authority.
 
 Actual25/25 pure/helper tests,0 failed/skipped, plus focused strict TypeScript0; five independently generated canonical-text/SHA vectors include nested objects, UTF-16 supplementary-vs-BMP ordering, arrays and null. Existing whole-tool/receiver integration remains active work. No provider, deployment, entitlement or tax calculation changes.
+
+
+## Immutable legacy-note custody wrapper (storage stage; not cleared)
+
+ComplianceBoundLegacyNoteRecord is the exact v2storage wrapper for existing nativev1note output. Fields: version2, requestId, operationgenerate_note, principal, fullsource binding, transmittedProjectionSha256, legacyRecordJson, contentQualificationliteral legacy_unverified. The original note is validated under its existing owner then serializedexactly once into legacyRecordJson; preserving this string prevents JSONB reordering from changing the old checksum's meaning. The outer recordHash/receipt SHA uses the agreed v2canonical algorithm. Originalyear/return/tenant must match trustedsource; no identityinference.
+
+This wrapper intentionally cannot claim policyclearance. Any response containing legacy_unverified content must remain review_required/not_evaluated/blocked; storingit is custody, not repair of the old analyzer's assertions. No silent promotion to qualified just because a write/readback succeeded. Whole sourcegroup read identified source/default/annual-policy defects; officialannualsourcegroup reconciliation remains required.
+
+A stable requestID is scoped to exactprincipal+source+operation+input digest. First publication is immutable; exact replayreturns the originalrecord/storedAt andchanged reuse conflicts. Different revisions remain distinct. Existing original Buddy store selects explicit file orPrisma, with no fallback. NativePrisma+wire proof is separate from localPGliteSQL semantics/diskreopen.

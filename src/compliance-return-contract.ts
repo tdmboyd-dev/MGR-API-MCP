@@ -108,3 +108,20 @@ export interface ComplianceReturnFailure {
   message: string;
   reconciliationRequired: boolean;
 }
+
+/** Native immutable custody wrapper. Preserves original v1 serialization and
+ * checksum without claiming that legacy analyzer text is qualified evidence.
+ * The qualified v2 policy renderer must replace legacy_unverified explicitly;
+ * persistence or a matching checksum alone cannot promote this classification. */
+export interface ComplianceBoundLegacyNoteRecord {
+  version: 2;
+  requestId: string;
+  operation: 'generate_note';
+  principal: ComplianceExternalPrincipal;
+  source: ComplianceReturnBinding;
+  transmittedProjectionSha256: string;
+  /** Exact original JSON bytes encoded as a JSON string; property order of the
+   * legacy checksum owner survives canonical envelope storage / JSONB reads. */
+  legacyRecordJson: string;
+  contentQualification: 'legacy_unverified';
+}
