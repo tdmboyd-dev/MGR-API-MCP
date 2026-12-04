@@ -1,0 +1,12 @@
+{
+  "scope": "v2 canonical identity helper only, not active joined route",
+  "passed": 25,
+  "failed": 0,
+  "skipped": 0,
+  "focusedStrictExit": 0,
+  "sha256": {
+    "src/compliance-return-integrity.ts": "8d4e9154278ec8b3bf7849e1b647b7c231ec210eae2cd945ff2da2e8dd9dcab2",
+    "docs/contracts/compliance-canonical-v2-vectors.json": "ba7ab98e54af4a10e78e302bd25ebe6e668b8ebfd9005d6da24e1b05db7b7c0d"
+  },
+  "providerCalls": 0
+}

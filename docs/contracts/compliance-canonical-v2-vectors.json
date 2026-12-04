@@ -1,0 +1,22 @@
+[
+  {
+    "canonical": "null",
+    "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  {
+    "canonical": "{\"a\":1,\"b\":2}",
+    "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+  },
+  {
+    "canonical": "{\"facts\":{\"agi\":0,\"taxYear\":2026},\"taxpayer\":{\"name\":\"Synthetic\"}}",
+    "sha256": "b8e986ec5e2a56403de8c859e5cdd91f12a3eb17d5e430950f1b8e01e5633f5f"
+  },
+  {
+    "canonical": "{\"\ud83d\ude00\":1,\"\ue000\":2}",
+    "sha256": "04208f6cdb854e2ab1b07dd3633a39dec854344fe72824cf7f2fdb4e2e33129e"
+  },
+  {
+    "canonical": "[1,null,false,\"x\"]",
+    "sha256": "514ddd22200b09d79f0952a7382896f35d74e3eed2159b8239c274c94f9fd8b3"
+  }
+]
