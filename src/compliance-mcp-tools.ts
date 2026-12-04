@@ -62,6 +62,7 @@ export interface ComplianceToolInput {
   facts: Record<string, unknown>;
   interviewRecord?: Record<string, unknown>;
   requestedChecks?: string[];
+  preparer?: { name: string; ptin?: string };
 }
 
 const BRIDGE_PRIVACY_POLICY: { externalProviderAllowed: boolean; redact: DataClass[]; deny: DataClass[] } = {
@@ -110,6 +111,7 @@ function buildPayload(options: ComplianceMcpOptions, input: ComplianceToolInput)
   };
   if (input.interviewRecord !== undefined) payload.interviewRecord = input.interviewRecord;
   if (input.requestedChecks !== undefined) payload.requestedChecks = input.requestedChecks;
+  if (input.preparer !== undefined) payload.preparer = input.preparer;
   return payload;
 }
 
@@ -242,6 +244,10 @@ const returnInputSchema = {
   facts: z.record(z.string(), z.unknown()),
   interviewRecord: z.record(z.string(), z.unknown()).optional(),
   requestedChecks: z.array(z.string().min(1)).optional(),
+  preparer: z.object({
+    name: z.string().min(1),
+    ptin: z.string().min(1).optional(),
+  }).strict().optional(),
 };
 
 function toToolInput(args: {
@@ -250,12 +256,18 @@ function toToolInput(args: {
   facts: Record<string, unknown>;
   interviewRecord?: Record<string, unknown> | undefined;
   requestedChecks?: string[] | undefined;
+  preparer?: { name: string; ptin?: string | undefined } | undefined;
 }): ComplianceToolInput {
   const taxpayer: ComplianceToolInput["taxpayer"] = { name: args.taxpayer.name };
   if (args.taxpayer.filingStatus !== undefined) taxpayer.filingStatus = args.taxpayer.filingStatus;
   const input: ComplianceToolInput = { returnId: args.returnId, taxpayer, facts: args.facts };
   if (args.interviewRecord !== undefined) input.interviewRecord = args.interviewRecord;
   if (args.requestedChecks !== undefined) input.requestedChecks = args.requestedChecks;
+  if (args.preparer !== undefined) {
+    const preparer: { name: string; ptin?: string } = { name: args.preparer.name };
+    if (args.preparer.ptin !== undefined) preparer.ptin = args.preparer.ptin;
+    input.preparer = preparer;
+  }
   return input;
 }
 

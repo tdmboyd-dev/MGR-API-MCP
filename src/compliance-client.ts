@@ -20,6 +20,11 @@ export interface ComplianceReturnPayload {
   facts: Record<string, unknown>;
   interviewRecord?: Record<string, unknown>;
   requestedChecks?: string[];
+  /** Preparer identity for the note record (register §3.2). Buddy's
+   * note route accepts it; without forwarding, Buddy's record read
+   * "Preparer: not recorded" even when the caller supplied it —
+   * found by the R-E1 joined proof, 2026-12-04. */
+  preparer?: { name: string; ptin?: string };
 }
 
 export interface ComplianceClientOptions {
@@ -105,6 +110,7 @@ export class ComplianceBuddyClient {
       };
       if (payload.interviewRecord !== undefined) serialized.interviewRecord = payload.interviewRecord;
       if (payload.requestedChecks !== undefined) serialized.requestedChecks = payload.requestedChecks;
+      if (payload.preparer !== undefined) serialized.preparer = payload.preparer;
       body = JSON.stringify(serialized);
       if (Buffer.byteLength(body, "utf8") > MAX_BODY) throw new Error("Compliance Buddy request exceeds payload limit");
     }
