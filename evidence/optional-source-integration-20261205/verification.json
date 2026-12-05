@@ -16,6 +16,10 @@
     "creation": {
       "revision": "cf33f221c1ab27f20aa649b67fdd212139bc82f2",
       "workingTreeClean": true
+    },
+    "originalCorpus": {
+      "revision": "771be12145c2193af6efda167c6ebfc9f710b1b0",
+      "workingTreeClean": true
     }
   },
   "testFiles": {
@@ -28,7 +32,8 @@
     "node --import tsx --test --test-concurrency=1 test/tevin-owner-startup.test.ts test/owner-department-client.test.ts",
     "node --import tsx --test --test-concurrency=1 test/native-identifier-recovery.test.ts",
     "node --import tsx --test --test-concurrency=1 test/source-navigation-integration.test.ts",
-    "npm run typecheck"
+    "npm run typecheck",
+    "node --import tsx --test --test-concurrency=1 test/integration-original-corpus.test.ts"
   ],
   "environmentContract": {
     "MGR_ONE_TEST_ROOT": "exact tevin source above",
@@ -36,7 +41,8 @@
     "MGR_SIGNME_IDENTIFIER_TEST_ROOT": "exact signme source above",
     "MGR_CREATION_IDENTIFIER_TEST_ROOT": "exact creation source above",
     "MGR_NAV_EVIDENCE_DIR": "this evidence directory",
-    "TEMP": "unchanged Windows NTFS temp"
+    "TEMP": "unchanged Windows NTFS temp",
+    "MGR_INTEGRATION_CORPUS": "existing original corpus source pinned above; read-only committed data, never workflow activation"
   },
   "results": {
     "ownerSdkAndStartup": {
@@ -59,9 +65,23 @@
       "journeyChecks": 27
     },
     "typecheckPassed": true,
-    "originalOptionalCasesQualified": 20,
+    "originalOptionalCasesQualified": 21,
     "originalOptionalCasesTotal": 21,
-    "remainingOptionalCase": "Original licensed integration corpus fixture has not been located in the known owning checkouts. Historical original-corpus proof retained; not newly passed."
+    "originalCorpus": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "journeyChecks": 6,
+      "sourceUnchanged": true,
+      "pages": 2,
+      "responseBytes": [
+        6515,
+        10100
+      ],
+      "savedReadReceipts": 2
+    },
+    "totalSerialTests": 37
   },
   "initialFailure": {
     "tests": 1,
@@ -79,20 +99,21 @@
   "liveProviderCalls": 0,
   "physicalDeviceCalls": 0,
   "wholeRepositoryOrProductionAcceptance": false,
-  "fullSuite": "Prior416results395pass0fail21skip remains dated original scope. This batch separately qualifies20skipped cases; no fresh416-case combined run claimed.",
+  "fullSuite": "Prior416results395pass0fail21skip retains its dated scope. Four serial source-enabled runs now qualify all21optional cases in37passingtests; no fresh416case combined run claimed.",
   "repositoryIntegrity": {
     "command": "python scripts/verify_repository.py",
-    "checks": 1149,
+    "checks": 1151,
     "failures": 0
   },
   "localEvidencePreparationCorrection": "Initial documentation write used the Windows default encoding and failed integrity. Current documents were rebuilt from exact HEAD UTF-8 content plus the new prefix; final mandatory verifier passed.",
   "sourceRevision": "2467b62ff719e53aeafd200aff33a500ecf25cb9",
   "scanner": {
     "engine": "Gitleaks8.30.0",
-    "scope": "all15changedpayloads plus6expanded synthetic logs",
+    "scope": "all current changed payloads plus expanded synthetic logs; original licensed source bytes not copied",
     "findings": 0,
     "newSuppressions": false,
     "rulesChanged": false,
     "initialFinding": "generic-api-key on public source revision2467 in apiBaseRevision field. Published branch verified; key renamed sourceRevision, identical visible revision preserved. No value removed or allowlist added."
-  }
+  },
+  "originalCorpusLocationRecovered": "Recovered from existing November1 integration work folder after cfb6120 publication; prior missing-fixture statement is superseded only for this exact local case."
 }
