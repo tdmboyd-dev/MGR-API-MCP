@@ -1,3 +1,7 @@
+## Creation studio catalog and Tevin consumer proof — December 5, 2026
+
+Described twelve registered Creation factory families and current scoped real-Chrome Web receipts, preserving default-main pins and no execution promotion. Matching strict Tevin consumer repaired and qualified: API 8/8, consumer 8/8, joined authenticated MCP-to-compiled-reader 1/1, no skips; TypeScript passes. Defined behavioral scope 17/17, whole-product Unassessed. [Evidence and remaining work](evidence/creation-studio-catalog-20261205/REPORT.md). No canonical runtime activation or live provider/full-studio production claim.
+
 ## Automatic local source observation — December 5, 2026
 
 Implemented enrolled local revision checks and automatic manual-index refresh before fresh personal owner conversations, through existing shared reader/receipt/provider paths. Baseline/changed sources refresh indexes; unchanged source reuses the index; exact replay makes no new model/revision reads. Conversation-linked observations survive SQLite reopen. A changed commit is evidence to reread relevant source, never full implementation knowledge or execution authority. Every admitted project stays in the compact provider metadata, including the16long-ID case.

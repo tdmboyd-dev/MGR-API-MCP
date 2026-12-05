@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-05",
+  "scope": "Creation studio knowledge and strict compiled Tevin catalog consumer, not runtime activation",
+  "sources": [
+    {
+      "repository": "MGR-API-MCP",
+      "path": "src/ecosystem-catalog-data.ts",
+      "sha256": "14397958576a0fbd6cdcf341b738f1b8641b3989a5cbc284f76381219233f279"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "test/ecosystem-catalog.test.ts",
+      "sha256": "83419fb3f6e8f08adeb354db46ba01c7cf352367d4c588e3b515277e18bcdb36"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "src/products/ecosystem-discovery.ts",
+      "sha256": "6e536124aada96e72b26bba3e2d7b5803e851c9a687cacdd2ff13799c8f098a8"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "tests/ecosystem-discovery.test.ts",
+      "sha256": "32020dc1d8d073fd7581f501ebff9b582e1b74b8b74f30563c9c393acc8b04f8"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "scripts/qualification/owner-creation-catalog.test.mjs",
+      "sha256": "84010412747eb839bd193f37ba021027fe6f45a60e639a71bcecc51837a8504d"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "dist/src/products/ecosystem-discovery.js",
+      "sha256": "4d810e05fcff55b4ff45c1fb9f334f4437f2f34c00cf37de408ef0dee471b10d"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "dist/tests/ecosystem-discovery.test.js",
+      "sha256": "5d28edd082d50fdab6705ffbd845b6f5fd306d00daaf822c174a55766fb735fd"
+    }
+  ],
+  "results": {
+    "regressionBeforeFix": "1 expected Creation validation failure; remaining 7 passed",
+    "consumerAfterFix": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "apiCatalogAndAuthenticatedMcp": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compiledConsumerAndHandoff": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authenticatedSharedMcpToCompiledTevin": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "catalogEntries": 22,
+      "domainCalls": 0
+    },
+    "apiTypecheck": "passed",
+    "targetedOwnerTypecheck": "passed using existing TypeScript 5.9.3 and API Node declarations"
+  },
+  "artifactProof": {
+    "workflowSourceCommit": "0e682d8a126868be87a027912cbd5aeffc2a21c4",
+    "creationHandoffCommit": "ed2af593dc1fa68ac3c3e73ec29d067a3e18424a",
+    "createLocoHandoffCommit": "cd9af5183dec99b3fef87fc9acd3ac17c97bc094"
+  },
+  "runtimeVerified": false,
+  "canonicalChanged": false,
+  "remaining": [
+    "Root review and joined release qualification",
+    "Everyday private registration and live conversation model",
+    "Full studio factory implementations and richer Loco reconstruction",
+    "Device/provider and production acceptance"
+  ]
+}

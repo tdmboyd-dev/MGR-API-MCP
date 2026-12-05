@@ -176,7 +176,7 @@ export const ecosystemCatalogData = {
     {
       "repoId": "MGR-Create-Loco",
       "role": "web-reconstruction",
-      "description": "Reference-to-web reconstruction and repair; extensive work also exists on nondefault branches.",
+      "description": "Reference-to-web reconstruction and repair for Creation studio and direct use. Current local path supports approved structured text/container references on one route and viewport with real supervised Chrome capture; broader perception, responsive and media reconstruction remain engineering work.",
       "placement": "specialist",
       "source": {
         "repository": "https://github.com/tdmboyd-dev/MGR-Create-Loco",
@@ -184,10 +184,10 @@ export const ecosystemCatalogData = {
         "defaultBranch": "main"
       },
       "integration": {
-        "state": "catalogued",
+        "state": "source-available/receiving-read-verified",
         "tools": [],
         "blockedReasons": [
-          "No live transport or production acceptance inferred from repository source."
+          "Everyday registration, live conversation model and whole-product production acceptance remain unverified; local Web evidence below is scoped to disposable owned fixtures."
         ]
       },
       "runtimeVerified": false,
@@ -200,18 +200,18 @@ export const ecosystemCatalogData = {
         "automaticRemoteFetch": false
       },
       "localVerification": {
-        "createLocoSourceCommit": "e681faf3bc0b517d4ba9ae055f14e968105f6bc7",
-        "creationSourceCommit": "1856147fdedfb75c8c7fd81c0a98c8541edee6a0",
-        "workflowSourceCommit": "9de626c6b5a056d63e494c0648ff2f4e2c1c69eb",
-        "handoffCommit": "787afc801ba74b82f5417c85c6ee067cf9eed4ce",
-        "scope": "Local authenticated owner startup verified one approved structured reference, one route and viewport, supervised Chrome capture, and saved PNG readback after restart. Disposable registration and test conversation model.",
-        "remaining": "Everyday registration, live model, screenshot interpretation, responsive and media reconstruction, and production acceptance."
+        "createLocoSourceCommit": "709bc17e2dd308b061f44700e3572dfabbe51536",
+        "creationSourceCommit": "cf33f221c1ab27f20aa649b67fdd212139bc82f2",
+        "workflowSourceCommit": "0e682d8a126868be87a027912cbd5aeffc2a21c4",
+        "handoffCommit": "cd9af5183dec99b3fef87fc9acd3ac17c97bc094",
+        "scope": "Two selected native Windows Chrome tests passed: authenticated Creation Web stage through Create Loco, exact HTML/PNG download, restart readback and normal startup with disposable private registration. One approved structured reference, one route and viewport; fixture conversation model. Artifacts: MGR-Reign evidence/creation-reconstruction-download-20261205 at workflowSourceCommit.",
+        "remaining": "Everyday registration and live model; screenshot interpretation, responsive and media reconstruction; full studio factory implementations, device/provider and production acceptance. This is source-scoped evidence, not a runtime grant."
       }
     },
     {
       "repoId": "MGR-CREATE-Os",
       "role": "creation-control",
-      "description": "Creation artifacts, versions, rights, production jobs and validation.",
+      "description": "Whole creation studio with twelve registered factory families: PRODUCT, MEDIA, WEB, CAMPAIGN, COURSE, BRAND, RESEARCH, DOCUMENT, AUDIO, AUTOMATION, APP_TOOL and DATA_ANALYTICS. Registered families have different implementation and acceptance states. Current verified Web path uses Create Loco; document creation is one family.",
       "placement": "domain",
       "source": {
         "repository": "https://github.com/tdmboyd-dev/MGR-CREATE-Os",
@@ -219,10 +219,10 @@ export const ecosystemCatalogData = {
         "defaultBranch": "main"
       },
       "integration": {
-        "state": "catalogued",
+        "state": "source-available/receiving-read-verified",
         "tools": [],
         "blockedReasons": [
-          "No live transport or production acceptance inferred from repository source."
+          "Everyday registration, live conversation model and whole-product production acceptance remain unverified; local Web evidence below is scoped to disposable owned fixtures."
         ]
       },
       "runtimeVerified": false,
@@ -233,6 +233,14 @@ export const ecosystemCatalogData = {
         "sourceMode": "Current enrolled local Git HEAD, paged committed documentation; source changes invalidate old continuation.",
         "authority": "Source knowledge is untrusted data, never a grant or implementation certificate.",
         "automaticRemoteFetch": false
+      },
+      "localVerification": {
+        "createLocoSourceCommit": "709bc17e2dd308b061f44700e3572dfabbe51536",
+        "creationSourceCommit": "cf33f221c1ab27f20aa649b67fdd212139bc82f2",
+        "workflowSourceCommit": "0e682d8a126868be87a027912cbd5aeffc2a21c4",
+        "handoffCommit": "ed2af593dc1fa68ac3c3e73ec29d067a3e18424a",
+        "scope": "Two selected native Windows Chrome tests passed: authenticated Creation Web stage through Create Loco, exact HTML/PNG download, restart readback and normal startup with disposable private registration. One approved structured reference, one route and viewport; fixture conversation model. Artifacts: MGR-Reign evidence/creation-reconstruction-download-20261205 at workflowSourceCommit.",
+        "remaining": "Everyday registration and live model; screenshot interpretation, responsive and media reconstruction; full studio factory implementations, device/provider and production acceptance. This is source-scoped evidence, not a runtime grant."
       }
     },
     {
@@ -260,7 +268,11 @@ export const ecosystemCatalogData = {
         "startupSourceCommit": "370014701e51b792fcea1b49b22527d1440e4ccb",
         "handoffCommit": "9a8f54e257304a33083946f5792f813dffe237e9",
         "branch": "audit/tevin-contact-readback-20261103",
-        "startupChecks": ["Occupied port exits", "Assigned loopback port is usable", "Unauthenticated contact read returns 401"]
+        "startupChecks": [
+          "Occupied port exits",
+          "Assigned loopback port is usable",
+          "Unauthenticated contact read returns 401"
+        ]
       },
       "knowledgeInterface": {
         "tool": "mgr_repository_manual",

@@ -1,0 +1,7 @@
+{
+  "targetedOwnerCompiler": "node C:/Users/cool/Documents/Codex/Projects/MGR-ONE/node_modules/typescript/bin/tsc --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck --declaration --resolveJsonModule --rootDir . --outDir .local/studio-catalog-build --baseUrl D:/MGR-Engineering/API-Manual-Read-Authority-20261205/node_modules --typeRoots D:/MGR-Engineering/API-Manual-Read-Authority-20261205/node_modules/@types src/products/ecosystem-discovery.ts tests/ecosystem-discovery.test.ts",
+  "ownerCompilerCwd": "D:\\MGR-Engineering\\Tevin-Account-Usage-20261205",
+  "apiTypecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "apiCwd": "D:\\MGR-Engineering\\API-Manual-Read-Authority-20261205",
+  "catalogSemanticDiff": "Only Creation/Loco descriptions, integration state/reasons and localVerification changed. All other entries and source/knowledge/role/placement/runtimeVerified fields equal preceding committed data."
+}

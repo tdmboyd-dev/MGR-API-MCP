@@ -2,6 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readEcosystemCatalog } from "../src/ecosystem-catalog.js";
 
+test("Creation studio and Loco preserve distinct source, local proof and execution states",()=>{
+  const [creation]=readEcosystemCatalog("MGR-CREATE-Os").entries;
+  assert.ok(creation);
+  assert.match(creation.description,/twelve registered factory families/);
+  for(const family of ["PRODUCT","MEDIA","WEB","CAMPAIGN","COURSE","BRAND","RESEARCH","DOCUMENT","AUDIO","AUTOMATION","APP_TOOL","DATA_ANALYTICS"])assert.ok(creation.description.includes(family));
+  for(const id of ["MGR-CREATE-Os","MGR-Create-Loco"]){
+    const [entry]=readEcosystemCatalog(id).entries;
+    assert.ok(entry);
+    assert.ok("localVerification" in entry && "creationSourceCommit" in entry.localVerification);
+    assert.equal(entry.integration.state,"source-available/receiving-read-verified");
+    assert.equal(entry.runtimeVerified,false);assert.deepEqual(entry.integration.tools,[]);
+    assert.notEqual(entry.source.commit,entry.localVerification.handoffCommit);
+    assert.equal(entry.localVerification.workflowSourceCommit,"0e682d8a126868be87a027912cbd5aeffc2a21c4");
+    assert.match(entry.localVerification.scope,/Two selected native Windows Chrome tests/);
+    assert.match(entry.localVerification.remaining,/Everyday registration and live model/);
+  }
+});
+
 test("ecosystem catalog retains the original twenty-one products and adds owner-confirmed Backpack without invented global execution",()=>{
   const catalog=readEcosystemCatalog();
   assert.equal(catalog.schemaVersion,"mgr.ecosystem.catalog.v1");
