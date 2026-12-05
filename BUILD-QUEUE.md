@@ -1,3 +1,13 @@
+## Current shared-read repair and continuation — December5,2026
+
+Asynchronous authority checks are now explicitly refused at this read boundary; a Promise/thenable is not a completed permission check. The failed regression and repaired no-read behavior are preserved in the current report.
+
+
+Verification: final npm verify416results395pass/0fail/21explicit owning-source skips;27focused checks overlap. TypeScript, hosted syntax and plugin artifact checks pass; plugin connection remains unconfigured. No canonical API/Tevin runtime adoption is inferred. Exact commands/pins/failures/remaining work are in evidence/manual-read-authority-20261205/verification.json.
+
+
+Scoped manual/Backpack publication and token-clock repairs are implemented in the existing owners; [exact verification](evidence/manual-read-authority-20261205/REPORT.md). Existing queue IDs1–48 are unchanged. Next: coordinate source adoption with the qualified Tevin account join, then actual owner knowledge/restart/replay. Qualify the explicit optional integration fixtures with their original owning sources. Continue full task/memory context pagination (current projection is five/four), committed-source/operation knowledge, remote growth and recoverable tool-maintenance work; this repair does not declare the tools feature-complete. Do not replace the repaired integration checkout wholesale with the divergent upstream main tree.
+
 ## Native UV atlas and final three-lane Forge receiving — November 2, 2026
 
 The same optional Forge adapter now has 21 direct tools, including native

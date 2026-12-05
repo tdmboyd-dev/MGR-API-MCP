@@ -1,0 +1,12 @@
+{
+  "rule": "generic-api-key",
+  "file": "verification.json",
+  "originalLine": 172,
+  "classification": "exact pre-existing public Git revision, not a credential",
+  "matchesRecordedBaseRevision": true,
+  "valueRemovedOrHidden": false,
+  "action": "use explicit source-revision provenance field naming; revision remains visible and scanned",
+  "scannerRulesChanged": false,
+  "newSuppressions": false,
+  "expandedLogScanning": true
+}

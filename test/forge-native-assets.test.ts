@@ -26,8 +26,10 @@ function fixture(kind:'reconstruction'|'morph'){
  return {options,counts,native};
 }
 
-test('native asset schemas preserve five-operation owner authority and refuse malformed parameters',()=>{
- assert.equal(forgeDepartmentCommands.length,5);
+test('native asset schemas preserve original owner operations plus explicit UV and refuse malformed parameters',()=>{
+ assert.deepEqual(forgeDepartmentCommands.map(schema=>schema.shape.operation.value),[
+  'forge.world.create','forge.creature.create','forge.biome.create','forge.human.lipsync','forge.world.compose','forge.uv.create'
+ ]);
  for(const kind of ['reconstruction','morph'] as const){
   assert.equal(forgeNativeVerifyInput.safeParse({kind,input:input(kind)}).success,true);
   assert.equal(forgeVerifyInput.safeParse({kind,input:input(kind)}).success,false);

@@ -16,6 +16,7 @@ export function assertAuthorized(
   resource: ProtectedResource,
   now = Date.now(),
 ): void {
+  if (!Number.isFinite(now) || now < 0) throw new Error("authorization clock invalid");
   if (!Number.isFinite(auth.expiresAt) || auth.expiresAt <= now) throw new Error("authorization expired");
   if (auth.audience !== resource.audience) throw new Error("token audience does not match protected resource");
   const granted = new Set(auth.scopes);

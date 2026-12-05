@@ -1,0 +1,64 @@
+{
+  "baseCommit": "a91705fcd7a123eb72536548f396a54d09088dc7",
+  "branch": "build/manual-read-authority-20261205",
+  "files": [
+    {
+      "path": "src/repository-read-tools.ts",
+      "sha256": "b78e2f646e810cf70cab3926a35f48c333dc5aaf9d0c027b179b8501a1163573"
+    },
+    {
+      "path": "src/authz.ts",
+      "sha256": "6b021fa64c90865ae1dfdf7630815b912d734738c1e335180279e2a71fd6ae2d"
+    },
+    {
+      "path": "src/http-auth.ts",
+      "sha256": "9ef9b1074d67c64f1148a44246ba341275dbcd4c928ca5a4a48f95e25f01cf38"
+    },
+    {
+      "path": "test/repository-manual-publication.test.ts",
+      "sha256": "e05eb796b57d41c29b7a7aa0d4a84eacc4d52704363fbb9653dfaf25e3e822f7"
+    },
+    {
+      "path": "test/authorization-clock.test.ts",
+      "sha256": "7eca78e55ea7aa5209307e57eb294b592d98eb5100e452c9a0c66a10a4ab4652"
+    },
+    {
+      "path": "test/repository-manual-sdk-publication.test.ts",
+      "sha256": "1eff8bc4912c92839b54b8530450e499677dcc1bcbef7935f5788ed267df92dd"
+    },
+    {
+      "path": "test/forge-native-assets.test.ts",
+      "sha256": "283de2d9b3503df4795a4d2d5d9d750ef9ad32ddd421d3e7554f9eb0f5bb82dc"
+    }
+  ],
+  "intermediate413SourcePins": [
+    {
+      "path": "src/repository-read-tools.ts",
+      "sha256": "d0698c6d284300fbe81c7c3a20a7e19bace52c18896491c17b4331bb90aa957c"
+    },
+    {
+      "path": "src/authz.ts",
+      "sha256": "6b021fa64c90865ae1dfdf7630815b912d734738c1e335180279e2a71fd6ae2d"
+    },
+    {
+      "path": "src/http-auth.ts",
+      "sha256": "9ef9b1074d67c64f1148a44246ba341275dbcd4c928ca5a4a48f95e25f01cf38"
+    },
+    {
+      "path": "test/repository-manual-publication.test.ts",
+      "sha256": "a3cb55f3f6e7f5fa0fead53eb1e74dc3de8c7a8856a37404701b6d8f31733591"
+    },
+    {
+      "path": "test/authorization-clock.test.ts",
+      "sha256": "7eca78e55ea7aa5209307e57eb294b592d98eb5100e452c9a0c66a10a4ab4652"
+    },
+    {
+      "path": "test/repository-manual-sdk-publication.test.ts",
+      "sha256": "1eff8bc4912c92839b54b8530450e499677dcc1bcbef7935f5788ed267df92dd"
+    },
+    {
+      "path": "test/forge-native-assets.test.ts",
+      "sha256": "283de2d9b3503df4795a4d2d5d9d750ef9ad32ddd421d3e7554f9eb0f5bb82dc"
+    }
+  ]
+}

@@ -1,3 +1,13 @@
+## API-READ-AUTH-20261205 — repaired source/local publication boundary
+
+Asynchronous authority checks are now explicitly refused at this read boundary; a Promise/thenable is not a completed permission check. The failed regression and repaired no-read behavior are preserved in the current report.
+
+
+Verification: final npm verify416results395pass/0fail/21explicit owning-source skips;27focused checks overlap. TypeScript, hosted syntax and plugin artifact checks pass; plugin connection remains unconfigured. No canonical API/Tevin runtime adoption is inferred. Exact commands/pins/failures/remaining work are in evidence/manual-read-authority-20261205/verification.json.
+
+
+Actual production-function fixtures reproduced late manual/card/map disclosure after source lookup/serialization revocation or expiry, mutable manual principal/root rebinding and invalid-time authorization. Immutable enrollment and final authority/expiry/principal fences plus finite nonnegative time validation repair those causes. [Evidence, source hashes, failed attempts and acceptance scope](evidence/manual-read-authority-20261205/REPORT.md). No owner/domain/provider action or full-repo closure is inferred. The original failed full candidate run is retained; only an obsolete Forge schema fixture is updated to the exact current six-operation list. Canonical adoption, optional-source integrations and hosted/production proof remain open.
+
 ## Native UV atlas and final three-lane Forge receiving — November 2, 2026
 
 The same optional Forge adapter now has 21 direct tools, including native

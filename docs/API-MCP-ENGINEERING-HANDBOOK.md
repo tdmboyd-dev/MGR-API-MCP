@@ -1,3 +1,7 @@
+## Current shared-read authority contract — December5,2026
+
+`RepositoryReadGateway` captures admitted manual bindings immutably. Manual/card/context reads recheck current owner authorization, token expiry and original principal after root lookup and before publication. Manual/map serialization runs before the final fence. Auth functions refuse non-finite/negative epoch time; normal scopes/audience/expiry behavior remains. No new tool execution or provider contract. [Source/local proof and remaining adoption](../evidence/manual-read-authority-20261205/REPORT.md). Earlier dated baselines remain historical.
+
 ## Native UV atlas and final three-lane Forge receiving — November 2, 2026
 
 The same optional Forge adapter now has 21 direct tools, including native

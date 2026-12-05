@@ -1,3 +1,13 @@
+## Shared read authority repair — December5,2026
+
+Asynchronous authority checks are now explicitly refused at this read boundary; a Promise/thenable is not a completed permission check. The failed regression and repaired no-read behavior are preserved in the current report.
+
+
+Verification: final npm verify416results395pass/0fail/21explicit owning-source skips;27focused checks overlap. TypeScript, hosted syntax and plugin artifact checks pass; plugin connection remains unconfigured. No canonical API/Tevin runtime adoption is inferred. Exact commands/pins/failures/remaining work are in evidence/manual-read-authority-20261205/verification.json.
+
+
+Defined acceptance:23focused regression cases and4official SDK/Git protocol cases; final full-suite and repository-integrity counts are in [the current report](../../evidence/manual-read-authority-20261205/REPORT.md). Before: reproduced late disclosure/principal-rebinding/invalid-time admission. After: existing read owner retains immutable identity and rechecks current authorization after lookup/serialization; invalid time denies. Coded/integrated/local verification is distinct from unchanged canonical runtime, real owner/provider/device and production. Original48queue IDs and historical acceptance denominators remain. Optional-source skips are unverified, not passed; no whole-product percentage.
+
 
 
 The typed Forge UV MCP adapter now carries optional planar-pairs or triangles layout through create and exact request verification. Omitted layout preserves legacy request identity. Explicit layout must match native dispatch and readback before verified artifact metadata is returned. Six targeted tests passed. The everyday Tevin department operation and live journey remain open.

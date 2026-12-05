@@ -1,3 +1,15 @@
+## Shared manual/read publication authority — December5,2026
+
+Asynchronous authority checks are now explicitly refused at this read boundary; a Promise/thenable is not a completed permission check. The failed regression and repaired no-read behavior are preserved in the current report.
+
+
+Verification: final npm verify416results395pass/0fail/21explicit owning-source skips;27focused checks overlap. TypeScript, hosted syntax and plugin artifact checks pass; plugin connection remains unconfigured. No canonical API/Tevin runtime adoption is inferred. Exact commands/pins/failures/remaining work are in evidence/manual-read-authority-20261205/verification.json.
+
+
+Reproduced and repaired late revocation, mutable manual root/actor enrollment and invalid-clock admission in the existing gateway/auth functions. Manual bindings are immutable; authority/principal/expiry are rechecked after root lookup and serialization; assembled Backpack maps keep their original owner. No new permission or execution ability. Exact scoped source/tests/failure history: [current report](evidence/manual-read-authority-20261205/REPORT.md). Twenty-three regression checks and official SDK/real HTTP-adapter/committed-Git page/revocation proof are recorded separately from canonical/live/hosted acceptance.
+
+Initial full verification exposed an obsolete five-schema Forge assertion; the fixture now asserts the exact original five plus already-implemented UV and keeps native reconstruction/morph/malformed denials. This is not a new Forge grant. Canonical API/Tevin service remains unchanged; coordinate adoption with the current joined Tevin account/source gate. Preserve original48queue IDs/169baseline inventory and old failed receipts. Optional native21cases, full source/operation coverage, remote watching, complete context paging and production remain open.
+
 ## Tevin device evidence in the shared catalog
 
 The MGR-ONE entry now carries the published A20 device-controller revision `f34faf2cc18a968745b92ae1dcab2210efece839` as local verification, separate from the catalog's baseline source pin. Authenticated catalog discovery returns the exact test scope and outstanding native and physical-device work. The catalog grants no device execution. TypeScript and seven focused catalog tests passed. Use a Tevin reader that recognizes this evidence shape before switching it to this API revision.

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assertAuthorized,authorizeTool} from '../src/authz.js';
+import {authorizeMcpRequest} from '../src/http-auth.js';
+import {createAuthorizedMgrMcpHttpHandler} from '../src/mcp-http.js';
+const audience='https://owned-clock.invalid/mcp',auth={actorId:'owner',tenantId:'tenant',audience,scopes:['tools:read'],expiresAt:1};
+for(const now of [NaN,Infinity,-Infinity,-1]){
+ test('tool authorization refuses invalid time '+String(now),()=>{assert.throws(()=>assertAuthorized(auth,{audience,requiredScopes:['tools:read']},now));assert.throws(()=>authorizeTool(auth,audience,['tools:read'],now));});
+ test('MCP token admission refuses invalid time '+String(now),async()=>{const result=await authorizeMcpRequest({authorizationHeader:'Bearer fixture',verifier:{async verify(){return{subject:auth.actorId,tenantId:auth.tenantId,audience,scopes:auth.scopes,expiresAt:1};}},resourceAudience:audience,requiredScopes:['tools:read'],resourceMetadataUrl:'https://owned-clock.invalid/metadata',now});assert.equal(result.ok,false);if(!result.ok)assert.equal(result.status,401);});
+}
+test('valid time retains expiry equality, scopes and audience checks',async()=>{assert.doesNotThrow(()=>authorizeTool(auth,audience,['tools:read'],0));assert.throws(()=>authorizeTool(auth,audience,['tools:read'],1));assert.throws(()=>authorizeTool(auth,'foreign',['tools:read'],0));assert.throws(()=>authorizeTool(auth,audience,['tools:execute'],0));const result=await authorizeMcpRequest({authorizationHeader:'Bearer fixture',verifier:{async verify(){return{subject:auth.actorId,tenantId:auth.tenantId,audience,scopes:auth.scopes,expiresAt:101};}},resourceAudience:audience,requiredScopes:['tools:read'],resourceMetadataUrl:'https://owned-clock.invalid/metadata',now:100});assert.equal(result.ok,true);});
+test('actual authorized HTTP boundary refuses invalid default time before protocol dispatch',async()=>{const expiresAt=Date.now()+60000,handler=createAuthorizedMgrMcpHttpHandler({resourceAudience:audience,requiredScopes:['tools:read'],resourceMetadataUrl:'https://owned-clock.invalid/metadata',verifier:{async verify(){return{subject:auth.actorId,tenantId:auth.tenantId,audience,scopes:auth.scopes,expiresAt};}}}),original=Date.now;let response:Response;try{Date.now=()=>NaN;response=await handler.fetch(new Request(audience,{headers:{authorization:'Bearer fixture'}}));assert.equal(response.status,401);}finally{Date.now=original;await handler.close();}});

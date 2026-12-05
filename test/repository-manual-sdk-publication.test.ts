@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
+import {createRepositoryManuals} from '../src/repository-manuals.mjs';
+import {RepositoryReadGateway} from '../src/repository-read-tools.js';
+import {createAuthorizedMgrMcpHttpHandler} from '../src/mcp-http.js';
+test('official SDK and authenticated HTTP adapter retain real Git manual pages and withhold revoked serialization',async t=>{
+ const root=mkdtempSync(join(tmpdir(),'api-manual-sdk-')),audience='https://owned-manual-sdk.invalid/mcp',token='SYNTHETIC_MANUAL_SDK_TOKEN';let active=true,mutateOnSerialize=false,reads=0;const git=(...args:string[])=>execFileSync('git',['-C',root,...args],{stdio:'pipe',windowsHide:true}).toString().trim();
+ let client:Client|undefined,handler:ReturnType<typeof createAuthorizedMgrMcpHttpHandler>|undefined;
+ t.after(async()=>{const results=await Promise.allSettled([Promise.resolve().then(()=>client?.close()),Promise.resolve().then(()=>handler?.close())]);const errors=results.filter(r=>r.status==='rejected').map(r=>(r as PromiseRejectedResult).reason);if(errors.length)throw new AggregateError(errors,'Original SDK/HTTP adapter cleanup failed');rmSync(root,{recursive:true,force:true});});
+ git('init');git('config','core.autocrlf','false');git('config','user.name','Owned fixture');git('config','user.email','owned@example.invalid');const lines=Array.from({length:80},(_,i)=>'SYNTHETIC_GIT_MANUAL_'+i);writeFileSync(join(root,'README.md'),lines.join('\n'));git('add','.');git('commit','-m','Owned manual');
+ const manuals=createRepositoryManuals({tool:root}),gateway=new RepositoryReadGateway({bindings:[],assertCurrent:()=>{if(!active)throw Error('revoked');},manuals:{bindings:[{project:'tool',root,actorId:'owner',tenantId:'tenant'}],project:id=>manuals.project(id),read:(id,args)=>{reads++;const result=manuals.read(id,args);return mutateOnSerialize?{project:id,toJSON(){active=false;return result;}}:result;}}});
+ handler=createAuthorizedMgrMcpHttpHandler({resourceAudience:audience,requiredScopes:['tools:read'],resourceMetadataUrl:'https://owned-manual-sdk.invalid/metadata',repositories:gateway,verifier:{async verify(value){return value===token?{subject:'owner',tenantId:'tenant',audience,scopes:['tools:read','repositories:read'],expiresAt:Date.now()+60000}:null;}}});
+ client=new Client({name:'owned-manual-sdk',version:'1'});await client.connect(new StreamableHTTPClientTransport(new URL(audience),{authProvider:{token:async()=>token},fetch:async(input,init)=>handler!.fetch(new Request(input,init))}));
+ const read=async(args:Record<string,unknown>)=>{const result=await client!.callTool({name:'mgr_repository_manual',arguments:{project:'tool',document:'index',startLine:1,...args}});const block=result.content.find(b=>b.type==='text');assert.ok(block&&block.type==='text');return{result,text:block.text};};
+ await t.test('strict principal and real revision-bound pages reconstruct all committed lines',async()=>{const index=await read({});assert.notEqual(index.result.isError,true);const inventory=JSON.parse(index.text),document=inventory.documents[0].id,first=await read({document});const page=JSON.parse(first.text);assert.equal(page.nextStartLine,61);const second=await read({document,startLine:61,expectedCommit:page.source.commit});assert.notEqual(second.result.isError,true);assert.deepEqual((page.text+'\n'+JSON.parse(second.text).text).split('\n'),lines);});
+ await t.test('unpinned continuation is refused before the actual Git reader',async()=>{const count=reads,result=await read({startLine:21});assert.equal(result.result.isError,true);assert.equal(reads,count);});
+ await t.test('serialization-time withdrawal withholds actual Git content over the SDK protocol',async()=>{mutateOnSerialize=true;const result=await read({});assert.equal(result.result.isError,true);assert.doesNotMatch(result.text,/SYNTHETIC_GIT_MANUAL/);assert.equal(active,false);});
+});

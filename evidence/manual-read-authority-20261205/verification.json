@@ -1,0 +1,208 @@
+{
+  "observedAt": "2026-12-05T09:43:02.118860+00:00",
+  "baseCommit": "a91705fcd7a123eb72536548f396a54d09088dc7",
+  "branch": "build/manual-read-authority-20261205",
+  "worktree": "D:/MGR-Engineering/API-Manual-Read-Authority-20261205",
+  "node": "v24.21.0",
+  "dependencies": {
+    "typescript": "6.0.3",
+    "tsx": "4.23.15",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0"
+  },
+  "packageLockSha256": "998b7dc1ef44c99cd877176f9497635245244052a10845066ca9a5464b95fbbb",
+  "sourcePins": "source-pins.json",
+  "reproduction": {
+    "fullCommand": "npm run verify",
+    "fullStages": [
+      "TypeScript noEmit",
+      "node --import tsx --test test/*.test.ts",
+      "hosted-artifact syntax only",
+      "plugin artifact verification"
+    ],
+    "focusedCommand": "node --import tsx --test test/authorization-clock.test.ts test/repository-manual-publication.test.ts test/repository-manual-sdk-publication.test.ts",
+    "focusedTestFiles": [
+      "test/authorization-clock.test.ts",
+      "test/repository-manual-publication.test.ts",
+      "test/repository-manual-sdk-publication.test.ts"
+    ],
+    "providerCalls": 0,
+    "canonicalOrOwnerRuntimeChanged": false
+  },
+  "red": {
+    "initialManualPublication": {
+      "tests": 6,
+      "passed": 1,
+      "failed": 5
+    },
+    "invalidClock": {
+      "tests": 10,
+      "passed": 3,
+      "failed": 7
+    },
+    "laterPostLookupChecks": {
+      "tests": 2,
+      "failed": 2,
+      "scope": "intermediate manual-fence source, not a full original-baseline claim"
+    },
+    "backpackPublication": {
+      "tests": 2,
+      "failed": 2
+    },
+    "asynchronousAuthority": {
+      "tests": 3,
+      "failed": 3,
+      "unhandledRejectionsObservedBeforeRepair": true
+    }
+  },
+  "initialFullCandidate": {
+    "tests": 409,
+    "passed": 387,
+    "failed": 1,
+    "skipped": 21,
+    "failure": "stale Forge five-schema assertion; committed production already includes UV"
+  },
+  "final": {
+    "tests": 416,
+    "passed": 395,
+    "failed": 0,
+    "skipped": 21,
+    "durationMs": 44097.5653,
+    "typecheckPassed": true,
+    "hostedSyntaxPassed": true,
+    "pluginVerificationPassed": true,
+    "mcpConfigured": false,
+    "scope": "Complete existing npm verify selection;21explicit optional owning-source cases remain unverified"
+  },
+  "focused": {
+    "tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 4101.6593,
+    "overlapsFinal": true
+  },
+  "optionalSkips": [
+    "\ufe63 actual Tevin owner SDK reads original licensed integration corpus within unchanged 12KB boundary (1.9823ms) # SKIP",
+    "\ufe63 real SignMe execute/status/artifact preserves admitted ID owned:with_colon.and-dot (2.0509ms) # SKIP",
+    "\ufe63 real SignMe execute/status/artifact preserves admitted ID . (0.2832ms) # SKIP",
+    "\ufe63 real SignMe execute/status/artifact preserves admitted ID .. (0.2016ms) # SKIP",
+    "\ufe63 real SignMe immutable revision/readback retains legacy ID legacy:with_under.score (0.1817ms) # SKIP",
+    "\ufe63 real SignMe immutable revision/readback retains legacy ID . (0.2077ms) # SKIP",
+    "\ufe63 real SignMe immutable revision/readback retains legacy ID .. (0.2252ms) # SKIP",
+    "\ufe63 real Creation execute/status/artifact preserves admitted ID owned:with_colon.and-dot (0.1937ms) # SKIP",
+    "\ufe63 real Creation execute/status/artifact preserves admitted ID . (0.172ms) # SKIP",
+    "\ufe63 real Creation execute/status/artifact preserves admitted ID .. (0.2417ms) # SKIP",
+    "\ufe63 real queued dot Creation request resumes exactly once through original body control (0.3332ms) # SKIP",
+    "\ufe63 original authority withdrawn during capability read prevents the dot native mutation (0.2084ms) # SKIP",
+    "\ufe63 held actual SDK HTTP connection cannot outlive original ONE grant before mutation (0.3176ms) # SKIP",
+    "\ufe63 raw SDK asynchronous send cannot outlive original ONE grant (0.1615ms) # SKIP",
+    "\ufe63 actual Tevin owner HTTP conversation -> shared SDK/TCP -> Code Monster compiler navigation -> saved SQL/restart (1.7584ms) # SKIP",
+    "\ufe63 actual shared ONE startup composes idle department services without another authority or model (2.8212ms) # SKIP",
+    "\ufe63 existing exact launch registration and department workflows share the real owner factory (0.3265ms) # SKIP",
+    "\ufe63 revoking the model grant between preparation and server construction denies without connecting services (0.2788ms) # SKIP",
+    "\ufe63 old/executable-looking brain JSON cannot be selected as the data-only launch manifest (0.2261ms) # SKIP",
+    "\ufe63 an unenrolled existing store is refused without enrolling or inventing a root (0.2166ms) # SKIP",
+    "\ufe63 the shared factory refuses a foreign store object before constructing workflows (0.2145ms) # SKIP"
+  ],
+  "logs": [
+    {
+      "artifact": "manual-publication-red.txt.gz",
+      "uncompressedSha256": "0e877a0cdee6bdcb0ca076905e8c9abdc0d67d7d95d90b6b6464eb99ff28b7de",
+      "uncompressedBytes": 4131
+    },
+    {
+      "artifact": "authorization-clock-red.txt.gz",
+      "uncompressedSha256": "314ce9285aee8363196816c6c6dacdda089f7c2adabb413c52d715faeec7f418",
+      "uncompressedBytes": 5889
+    },
+    {
+      "artifact": "manual-root-check-red.txt.gz",
+      "uncompressedSha256": "c2fd3597ef4ebe13894b75ca3abd817496f14aef1b2d8578daecef1a59fa694e",
+      "uncompressedBytes": 1705
+    },
+    {
+      "artifact": "backpack-publication-red.txt.gz",
+      "uncompressedSha256": "098361c19f25ef51522ac70dd3656976be90f64cb83174bf14524d66a75ea2e0",
+      "uncompressedBytes": 1785
+    },
+    {
+      "artifact": "initial-full-verify.txt.gz",
+      "uncompressedSha256": "9002f26b8833e97bf0b64970ec793b55a3609cd1f66df39267c205e5d42e4345",
+      "uncompressedBytes": 39744
+    },
+    {
+      "artifact": "final-full-verify.txt.gz",
+      "uncompressedSha256": "ec339671682e0986cf5b6ab5ff465605c08ac7595d3bb4dfc33753019a8c67f8",
+      "uncompressedBytes": 40065
+    },
+    {
+      "artifact": "focused-protocol.txt.gz",
+      "uncompressedSha256": "bdd84e9f33e9b4f9fa0d5be20e2c9b4664c89e72f0da6f2810c27c4d45ef71a1",
+      "uncompressedBytes": 2381
+    },
+    {
+      "artifact": "async-authority-red.txt.gz",
+      "uncompressedSha256": "274d43d57b6e5383b1b7bf01e634351074e7ef9069e61da432b72b28ffad00d4",
+      "uncompressedBytes": 4975
+    },
+    {
+      "artifact": "intermediate413-full.txt.gz",
+      "uncompressedSha256": "ccfb46eef1cad0d28e7a4117b0355c842d0a74e6bbec6d3e23f2333d5d46aee0",
+      "uncompressedBytes": 39836
+    }
+  ],
+  "readScope": {
+    "fullProduction": [
+      "src/repository-read-tools.ts",
+      "src/repository-manuals.mjs",
+      "src/authz.ts",
+      "src/http-auth.ts"
+    ],
+    "partialSupporting": [
+      "src/mcp-http.ts",
+      "src/mcp-server.ts",
+      "src/forge-department.ts"
+    ],
+    "fullContractAndHandbookRead": true,
+    "baseline169InventoryParsed": true,
+    "historicalHandoffQueueScorecardReadScope": "current/relevant sections, not a semantic audit of all historical claims",
+    "wholeRepositoryAudit": false
+  },
+  "fetchedMainTree": "57bee632c4a342ff8b59ea95994663e561346532",
+  "upstreamMainMerged": false,
+  "remaining": [
+    "coordinated canonical source adoption and Tevin restart",
+    "21optional owning-source integration fixtures",
+    "context task/memory continuation beyond current5/4projection",
+    "remote growth observation and original source/operation/maintenance scope",
+    "live provider/device/hosted/production acceptance"
+  ],
+  "intermediate413": {
+    "tests": 413,
+    "passed": 392,
+    "failed": 0,
+    "skipped": 21,
+    "durationMs": 87555.2997,
+    "typecheckPassed": true,
+    "hostedSyntaxPassed": true,
+    "pluginVerificationPassed": true,
+    "mcpConfigured": false
+  },
+  "authorityAssertionContract": "Native async callback rejected before invocation; promise/thenable result denied before backend reads; native rejection observed; existing synchronous return values remain compatible",
+  "repositoryIntegrity": {
+    "checks": 1139,
+    "failures": 0,
+    "scope": "mandatory public research/source/link/JSON integrity verifier after final docs/evidence; not runtime/provider acceptance"
+  },
+  "canonicalSourceRevisionUnchanged": "a91705fcd7a123eb72536548f396a54d09088dc7",
+  "scanner": {
+    "engine": "Gitleaks 8.30.0",
+    "command": "node <reviewed-MGR-ONE>/scripts/scan-secrets.mjs directory .local/manual-authority-scan",
+    "scope": "25full changed files plus9expanded synthetic test logs; not full repository/history scanning",
+    "findings": 0,
+    "newSuppressions": false,
+    "rulesChanged": false,
+    "priorFinding": "one exact public Git provenance revision; remote ref matched; field renamed without removing the visible revision"
+  }
+}
