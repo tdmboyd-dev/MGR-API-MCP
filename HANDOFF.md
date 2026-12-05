@@ -1,3 +1,7 @@
+## Revision publication freshness P2 repaired — December 5, 2026
+
+Independent actual-Git race reproduced stale v1 after the awaited read while HEAD advanced to v2. Final synchronous same-project/commit observation now withholds changed or unconfirmed metadata; existing authority guards preserved. Affected suite 85/85, zero skips/failures, TypeScript passed; actual authenticated TCP/ordinary+SSE/SQLite/both injected providers passed, replay zero new calls. [Exact commands, source, failed-before proof and scope](evidence/revision-publication-fence-20261205/REPORT.md). Root independent rereview/join/release and canonical/live/production acceptance remain pending. This supersedes only the local stale-publication defect, not original wider requirements.
+
 ## Creation studio catalog and Tevin consumer proof — December 5, 2026
 
 Described twelve registered Creation factory families and current scoped real-Chrome Web receipts, preserving default-main pins and no execution promotion. Matching strict Tevin consumer repaired and qualified: API 8/8, consumer 8/8, joined authenticated MCP-to-compiled-reader 1/1, no skips; TypeScript passes. Defined behavioral scope 17/17, whole-product Unassessed. [Evidence and remaining work](evidence/creation-studio-catalog-20261205/REPORT.md). No canonical runtime activation or live provider/full-studio production claim.

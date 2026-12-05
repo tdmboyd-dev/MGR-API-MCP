@@ -1,0 +1,8 @@
+{
+  "cwd": "D:\\MGR-Engineering\\API-Manual-Read-Authority-20261205",
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "environment": {
+    "MGR_ONE_TEST_ROOT": "D:/MGR-Engineering/Tevin-Account-Usage-20261205"
+  },
+  "testCommand": "node --import tsx --test --test-concurrency=1 test/repository-revision-publication.test.ts test/repository-revision.test.ts test/repository-revision-conversation.test.ts test/repository-manual-sdk-publication.test.ts test/repository-manual-publication.test.ts test/repository-read-tools.test.ts test/repository-read-cancellation.test.ts test/repository-manual-tools.test.ts test/repository-manual-reader.test.ts test/owner-department-client.test.ts"
+}

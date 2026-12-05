@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-05",
+  "parentSourceRevision": "959a6217315260a0f12e08d626dbea574e68b6a7",
+  "sourcePins": [
+    {
+      "path": "src/repository-read-tools.ts",
+      "sha256": "cd35ebb63f3f2784b8a79a080277534253347285a5896961b655ef309a607808"
+    },
+    {
+      "path": "test/repository-revision-publication.test.ts",
+      "sha256": "41e16241532b8cae557520630cb2e0e027f30a134b4330c9e000b0545b67e4ba"
+    }
+  ],
+  "red": "Actual NTFS Git commit v1 -> v2 across awaited gateway observation published stale v1 before repair; one test failed as expected.",
+  "focused": {
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "joined": {
+    "tests": 85,
+    "passed": 85,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 146773.3014,
+    "files": 10
+  },
+  "typecheck": "passed",
+  "providerFixtures": [
+    {
+      "provider": "openai",
+      "injectedModelCalls": 3,
+      "revisionReads": 6,
+      "indexReads": 2,
+      "restart": true,
+      "exactReplayNewCalls": 0,
+      "realProviderCalls": 0
+    },
+    {
+      "provider": "codex-cli-chatgpt",
+      "injectedModelCalls": 3,
+      "revisionReads": 6,
+      "indexReads": 2,
+      "restart": true,
+      "exactReplayNewCalls": 0,
+      "realProviderCalls": 0
+    }
+  ],
+  "independentRereview": "Requested from coordinated root reviewer; source adoption remains pending, no approval inferred.",
+  "canonicalChanged": false,
+  "scope": "Source-local committed identity publication correctness, not background watching or current-for-all-future-time guarantee."
+}
