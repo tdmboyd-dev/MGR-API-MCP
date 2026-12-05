@@ -2,7 +2,7 @@
   "sharedBaseRevision": "59fceb50f659db763b0e06744d26e8a6ed24667d",
   "sharedFiles": {
     "src/repository-manuals.mjs": "bf29ff02e26a507313b78b2caaca8dd5f50a6025184952594cbd4d52f4aae0ff",
-    "src/repository-manuals.d.mts": "1292cacad3b1f7c5ca295e86e944b607ecec3552780a723ac2387bb2345df9ac",
+    "src/repository-manuals.d.mts": "2396fecf0448b6d6a7dcb9224e92ca98bf6d0b20390a822a6f870aef89173a37",
     "src/repository-read-tools.ts": "d98c2b6408b9839d3d0fbecf5e3dae628383fb0826ab86af648c56456197cb47",
     "scripts/owner-department-client.ts": "9e0280ba6e35087a8f31f8fef687714bb301131641c87783a5cf1cf093ac6aa1",
     "test/repository-revision.test.ts": "7322fcb1ff281a8a9ab5d17a87b2687e5e4c8fdaa28480e603702d5531915812",
@@ -18,5 +18,11 @@
     "web/codex-conversation-runtime.mjs": "b88094a25f58d5cc44f2267a4c0222d71f7da73aa1ddc2c22e36f837055f55e8",
     "web/server.mjs": "40d0b3013bcd9b5a0d9d4ccd8807fc36f6e1d34a068460612223ddd25690d2bf"
   },
-  "readScope": "Full manual metadata validation/current function, shared gateway and changed signatures, observation helper, conversation preflight and provider integration hunks, full new tests. Not whole-repository semantic review."
+  "readScope": "Full manual metadata validation/current function, shared gateway and changed signatures, observation helper, conversation preflight and provider integration hunks, full new tests. Not whole-repository semantic review.",
+  "declarationNewlineNormalization": {
+    "path": "src/repository-manuals.d.mts",
+    "testedBeforeNormalization": "1292cacad3b1f7c5ca295e86e944b607ecec3552780a723ac2387bb2345df9ac",
+    "publishedLf": "2396fecf0448b6d6a7dcb9224e92ca98bf6d0b20390a822a6f870aef89173a37",
+    "runtimeJavaScriptChanged": false
+  }
 }
