@@ -145,5 +145,19 @@
     "passed": 15,
     "failed": 0,
     "skipped": 0
-  }
+  },
+  "publicationNormalization": [
+    {
+      "path": "src/forge-asset-inputs.ts",
+      "testedRawSha256": "e8c8003d22a28c02d8cd41ec9b1b47cd12be75d53c36e29bb83618de905aad5a",
+      "publishedLfSha256": "86396fa7716527fec795d69c97b24e2a32c6a71336b86e2df1e645f9b52202e2",
+      "change": "CRLF to LF only; semantic bytes unchanged"
+    },
+    {
+      "path": "src/forge-catalog-client.ts",
+      "testedRawSha256": "6fc86798eeedec620f7c09e27b3bb2e9e5c2b64d607ad011621804adf692b9cf",
+      "publishedLfSha256": "31ed9c0ae4d4d81b8562ab2e330650d911fd5f7af819a8f5d3e4278281ef98d7",
+      "change": "CRLF to LF only; semantic bytes unchanged"
+    }
+  ]
 }

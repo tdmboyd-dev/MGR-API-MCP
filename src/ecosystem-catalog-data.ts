@@ -87,10 +87,10 @@ export const ecosystemCatalogData = {
       },
       "runtimeVerified": false,
       "localVerification": {
-        "forgeSourceCommit": "7ad905f1371b6d2414b8f223f32bdde920811c9a",
-        "workflowSourceCommit": "fe6a01aab35d15d05129465147725de24e797883",
-        "scope": "Exact owner-reviewed planar-pairs UV job, real local Forge execution, restart readback and independent Blender import. Injected model and disposable owner credential.",
-        "remaining": "Everyday browser and live-model use, hosted acceptance, and full studio qualification."
+        "forgeSourceCommit": "b1bf0675a52d42234c75c3e0e46908dd515429e1",
+        "workflowSourceCommit": "13e9f3453c4541c0cc974a03fb3019f78e51b28f",
+        "scope": "Seven connected Tevin department operations, including saved static GLB morph. Authenticated shared MCP/owner HTTP, two native Windows fixture trials, exact approval, worker/SQLite restart/readback, unchanged source and no extra replay jobs. Blender 5.2.2 independently imported 1,280 faces and measured requested 1.25 width ratio. Native morph proof is a reconstruction source; schema routes eight saved kinds, not eight native runtime acceptances.",
+        "remaining": "Root source review/join/release; everyday live model/browser acceptance; initial unlocalized ECONNRESET reliability investigation; full native saved-asset discovery, rig-aware morphing and original studio/provider/device/production scope."
       },
       "knowledgeInterface": {
         "tool": "mgr_repository_manual",
