@@ -102,7 +102,7 @@ export function createRepositoryManuals(roots,{allowUnavailable=false}={}){
    return {root,commit};
   }catch{throw Error('manual-project-unavailable');}
  };
- return Object.freeze({projects:Object.freeze(Object.keys(enrolled)),unavailable:Object.freeze(unavailable),project(id){return {id,root:current(id).root};},read(id,{document='index',startLine=1,expectedCommit,previous}={}){
+ return Object.freeze({projects:Object.freeze(Object.keys(enrolled)),unavailable:Object.freeze(unavailable),project(id){return {id,root:current(id).root};},observe(id){const {commit}=current(id);return{project:id,kind:'repository-revision',sourceCommit:commit,remoteObserved:false,workingTreeObserved:false};},read(id,{document='index',startLine=1,expectedCommit,previous}={}){
   const {root,commit}=current(id);if(!Number.isSafeInteger(startLine)||startLine<1||startLine>999999)throw Error('manual-page-invalid');
   if(previous!==undefined&&(startLine!==1||!previous||typeof previous.commit!=='string'||!/^[a-f0-9]{40}$/.test(previous.commit)||typeof previous.indexSha256!=='string'||!/^[a-f0-9]{64}$/.test(previous.indexSha256)))throw Error('manual-comparison-invalid');
   if(startLine>1&&!expectedCommit)throw Error('manual-continuation-commit-required');

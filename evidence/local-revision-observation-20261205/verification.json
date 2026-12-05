@@ -1,0 +1,95 @@
+{
+  "observedAt": "2026-12-05T11:10:25.428615+00:00",
+  "sourcePins": "source-pins.json",
+  "commands": {
+    "fullShared": "node --import tsx --test --test-concurrency=2 test/*.test.ts",
+    "fullOwner": "node --test --test-concurrency=2 web/repository-source-observations.test.mjs web/repository-context-continuation.test.mjs web/owner-repository-connection.test.mjs web/owner-repository-windows.test.mjs web/conversation-runtime.test.mjs web/codex-conversation-runtime.test.mjs scripts/reign-feature-handoff.test.mjs",
+    "focusedFinal": "node --import tsx --test --test-concurrency=1 test/repository-revision.test.ts test/repository-revision-conversation.test.ts",
+    "typecheck": "npm run typecheck",
+    "hostedSyntax": "npm run verify:hosted-artifacts",
+    "plugin": "npm run plugin:verify"
+  },
+  "environment": "All six existing source roots/corpus enabled as in context-record-pages evidence; owner MGR_CM_ROOT is actual Code Monster source. No environment, credential, global Git/npm or canonical settings changed.",
+  "initialFeatureRed": {
+    "tests": 5,
+    "passed": 0,
+    "failed": 5
+  },
+  "fixtureFailures": "Two early conversation runs failed because an inert API key was below the existing20character config minimum and an injected Codex response ID did not match the existing codex:UUID contract; corrected only fixture data, no production weakening. Logs retained.",
+  "finalShared": {
+    "tests": 444,
+    "passed": 444,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 85395.746
+  },
+  "finalOwner": {
+    "tests": 80,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 34176.6533
+  },
+  "finalFocused": {
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 10445.4418,
+    "scope": "After whitespace-only cleanup in Codex adapter; behavioral source unchanged from final444/80, exact published source pinned above."
+  },
+  "typecheckPassed": true,
+  "hostedSyntaxPassed": true,
+  "pluginArtifactsPassed": true,
+  "mcpConfigured": false,
+  "actualJourney": {
+    "providers": [
+      "openai adapter with injected fetcher",
+      "codex-cli-chatgpt adapter with injected runner"
+    ],
+    "ordinaryAndStreamingHttp": true,
+    "actualGitCodeOnlyRevisionChange": true,
+    "authenticatedSdkTcp": true,
+    "automaticBaselineAndChangedIndexRefresh": true,
+    "unchangedIndexReadSkipped": true,
+    "sqliteRestart": true,
+    "exactReplayNewModelOrRevisionCalls": 0,
+    "perProvider": {
+      "injectedModelCalls": 3,
+      "revisionReads": 3,
+      "indexReads": 2
+    },
+    "conversationLinkedBatchReceipts": true,
+    "malformedMetadataCannotLeaveAdapterBusy": true,
+    "sixteenLongProjectIdsPreserved": true
+  },
+  "compactionRepro": {
+    "beforeBytes": 9950,
+    "beforeResult": "invalid-repository-source-observations",
+    "afterAll16EntriesKept": true,
+    "scope": "Observed current-iteration envelope issue, not an immutable original-source counterfactual; repeated navigation/audit data remains in linked receipt."
+  },
+  "canonicalOrProviderDeviceChanges": false,
+  "realProviderCalls": 0,
+  "scope": "Local committed source observations and manual index refresh before fresh personal owner conversations; no working-tree/remote observation, background watcher, source execution or full implementation understanding.",
+  "remaining": [
+    "root focused review/join and actual release qualification",
+    "canonical source/runtime adoption and live owner acceptance",
+    "remote GitHub growth/background observation",
+    "semantic full-tool understanding and broader original production/maintenance scope"
+  ],
+  "repositoryIntegrity": {
+    "checks": 1185,
+    "failures": 0,
+    "command": "python scripts/verify_repository.py"
+  },
+  "scanner": {
+    "engine": "Gitleaks8.30.0",
+    "scope": "all full changed payloads and expanded synthetic logs",
+    "findings": 0,
+    "newSuppressions": false,
+    "rulesChanged": false
+  }
+}

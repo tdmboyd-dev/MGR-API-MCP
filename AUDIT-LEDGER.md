@@ -1,3 +1,9 @@
+## Automatic local source observation — December 5, 2026
+
+Implemented enrolled local revision checks and automatic manual-index refresh before fresh personal owner conversations, through existing shared reader/receipt/provider paths. Baseline/changed sources refresh indexes; unchanged source reuses the index; exact replay makes no new model/revision reads. Conversation-linked observations survive SQLite reopen. A changed commit is evidence to reread relevant source, never full implementation knowledge or execution authority. Every admitted project stays in the compact provider metadata, including the16long-ID case.
+
+Actual Git/SDK/authenticatedTCP/ordinary+streamingHTTP/both injected providers/SQLite restart proof passes. FinalAPI444/444, ONE80/80, final7focused after whitespace-only cleanup; TypeScript/hosted/plugin artifacts pass, connection unconfigured. [Source, commands, failures and scope](evidence/local-revision-observation-20261205/REPORT.md). Canonical/runtime/provider/device unchanged. Root review/join/release, remote/background growth detection, working-tree observation, full tool understanding and original wider production scope remain open.
+
 ## Complete task/memory context pages — December 5, 2026
 
 Implemented native collection reads beyond the5task/4memory preview and first100record export. Existing context tool/client reuse listTasks/report/memoryPage; one record per response, digest-pinned Unicode-safe JSON fragments for long records, no total-row cutoff, unchanged12000byte bound/authority fences. Oversized previews still return both collection starts. Tevin follows exact context references and preserves read receipts; live ordered collection semantics are explicit, no snapshot claim.
