@@ -1,8 +1,14 @@
+## Backpack final publication repair — December 5, 2026
+
+The independently reproduced standalone card/context P1 and native-generator assertion gap are repaired and locally verified. Exact original principal is captured before awaiting; final serialized text is byte-checked and current authority/principal rechecked before return. Native generator assertions are rejected before body/backend execution. Existing gateway/owner model remains; no new grants or execution routes.
+
+Final TypeScript and all427tests passed,0fail/0skip/0cancel, with all21optional source-dependent cases enabled in the SAME run. Hosted syntax/plugin artifacts pass; plugin connection remains unconfigured. Independent counterfactual failures, exact two-file adoption pins and intermediate426/final427 logs are retained. [Current repair proof](../../evidence/standalone-read-publication-20261205/REPORT.md). This supersedes the earlier open standaloneP1 status for this exact source/local scope. CanonicalAPIa917/everydayTevin remain unchanged; root's full-source release gate, source adoption, context pagination, remote watching and provider/device/production acceptance remain open. Preserve original48queue/169baseline/originalecosystem requirements.
+
 ## Optional source integration — December 5, 2026
 
 Current serial owning-source qualification: 37 tests passed, 0 failed, 0 skipped, covering all 21 prior optional cases; the Code Monster test contains 27 journey assertions. Actual Tevin startup/SDK, native SignMe/Creation and authenticated HTTP → compiler worker → saved SQLite → restart/replay are verified with disposable stores and injected models. The old source-change exception assertion was corrected to validate current structured refusal and its unconfirmed receipt; initial failure retained. [Exact source, commands and proof](../../evidence/optional-source-integration-20261205/REPORT.md).
 
-**Open P1:** independent review of2467 found a later standalone Backpack card/context serialization/async publication hole. The coordinated security reviewer owns repair; this batch does not close it. Canonical API/Tevin remain unchanged. The original licensed corpus was recovered at its exact771be121 revision and passed the final case without changing source; prior416full-suite result remains its original dated scope. Original requirements and production obligations remain.
+**Superseded P1 status:** the standalone publication finding on2467 is repaired in the current section above; earlier37test integration qualification alone did not close it. Canonical API/Tevin remain unchanged. The original licensed corpus was recovered at its exact771be121 revision and passed the final case without changing source; prior416full-suite result remains its original dated scope. Original requirements and production obligations remain.
 
 ## Shared read authority repair — December5,2026
 

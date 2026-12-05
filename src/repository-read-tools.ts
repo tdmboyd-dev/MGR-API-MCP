@@ -25,7 +25,7 @@ export class RepositoryReadGateway {
  private readonly manualBindings:readonly RepositoryBinding[];
  private sourceBusy=false;
  constructor(private readonly options:RepositoryReadOptions){
-  if(typeof options.assertCurrent!=='function'||types.isAsyncFunction(options.assertCurrent)||!Array.isArray(options.bindings)||options.bindings.length>16||
+  if(typeof options.assertCurrent!=='function'||types.isAsyncFunction(options.assertCurrent)||types.isGeneratorFunction(options.assertCurrent)||!Array.isArray(options.bindings)||options.bindings.length>16||
    (options.bindings.length>0?(typeof options.backpack?.project!=='function'||typeof options.registerSourceTools!=='function'):
    !options.manuals?.bindings.length||options.backpack!==undefined||options.registerSourceTools!==undefined))throw Error('Explicit repository read backend required');
   this.bindings=Object.freeze(options.bindings.map(b=>{project.parse(b.project);if(!b.root||!b.tenantId||!b.actorId)throw Error('Repository principal/root required');return Object.freeze({...b});}));
@@ -98,7 +98,7 @@ export class RepositoryReadGateway {
   }
   if(!this.bindings.length)return;
   const tool=(name:string,kind:'card'|'context')=>server.registerTool(name,{description:'Read one currently owner-bound repository '+kind+'. No jobs, writes, execution or grants.',inputSchema:input,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},async({project})=>{
-   try{return {content:[{type:'text' as const,text:JSON.stringify(await this.read(auth,audience,project,kind))}]};}catch{return {isError:true,content:[{type:'text' as const,text:'Repository read unavailable, unauthorized, stale or beyond its bound. No work was executed.'}]};}
+   try{const original=this.guard(auth,audience,project).principal;const result=await this.read(auth,audience,project,kind);const text=JSON.stringify(result);if(Buffer.byteLength(text)>12000)throw Error('Repository result exceeds bounded projection');this.guard(auth,audience,project,original);return {content:[{type:'text' as const,text}]};}catch{return {isError:true,content:[{type:'text' as const,text:'Repository read unavailable, unauthorized, stale or beyond its bound. No work was executed.'}]};}
   });
   tool('mgr_backpack_capability_card','card');tool('mgr_backpack_context','context');
   server.registerTool('mgr_backpack_capability_map',{description:'List only this authenticated owner’s configured repository cards. A map is discovery, never authority.',inputSchema:z.object({}).strict(),annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},async()=>{

@@ -16,3 +16,35 @@ test('Backpack map serialization rechecks authority before returning assembled c
 
 test('native asynchronous authority assertions are refused without invoking them',()=>{let calls=0;assert.throws(()=>new RepositoryReadGateway({bindings:[],assertCurrent:async()=>{calls++;throw Error('late-denial');},manuals:{bindings:[{project:'tool',root:'C:/owned/tool',tenantId:'tenant',actorId:'owner'}],project:id=>({id,root:'C:/owned/tool'}),read:()=>({project:'tool'})}}));assert.equal(calls,0);});
 for(const kind of ['promise','thenable'] as const)test('manual read refuses '+kind+' authority without starting the backend',async()=>{let reads=0,thenCalls=0;const tools=new Map<string,any>(),auth={tenantId:'tenant',actorId:'owner',audience,scopes:['tools:read','repositories:read'],expiresAt:Date.now()+60000},gateway=new RepositoryReadGateway({bindings:[],assertCurrent:()=>kind==='promise'?Promise.reject(Error('late-denial')):{then(){thenCalls++;}},manuals:{bindings:[{project:'tool',root:'C:/owned/tool',tenantId:'tenant',actorId:'owner'}],project:id=>({id,root:'C:/owned/tool'}),read:()=>{reads++;return{project:'tool'};}}});gateway.register({registerTool:(name:string,_def:unknown,handler:any)=>tools.set(name,handler)} as unknown as McpServer,auth,audience);const result=await tools.get('mgr_repository_manual')({project:'tool',document:'index',startLine:1});assert.equal(result.isError,true);assert.equal(reads,0);assert.equal(thenCalls,0);});
+
+function standaloneFixture(kind:'card'|'context',onSerialize:(count:number,state:{auth:any;revoke:()=>void})=>string|void=()=>{}){
+ let active=true,serializations=0;const tools=new Map<string,any>(),auth={actorId:'owner',tenantId:'tenant',audience,scopes:['tools:read','repositories:read'],expiresAt:Date.now()+60000};
+ const field={toJSON(){return onSerialize(++serializations,{auth,revoke:()=>{active=false;}})??'SYNTHETIC_STANDALONE_READ';}};
+ const gateway=new RepositoryReadGateway({bindings:['owner','replacement'].map(actorId=>({project:'tool',root:'C:/owned/tool',actorId,tenantId:'tenant'})),assertCurrent(){if(!active)throw Error('revoked');},registerSourceTools(){},backpack:{project:id=>({id,root:'C:/owned/tool'}),capabilityCard:()=>({project:'tool',card:{purpose:field}}),context:()=>({project:{id:'tool'},tasks:[field],memories:[]})}});
+ gateway.register({registerTool:(name:string,_definition:unknown,handler:any)=>tools.set(name,handler)}as unknown as McpServer,auth,audience);
+ return{call:()=>tools.get(kind==='card'?'mgr_backpack_capability_card':'mgr_backpack_context')({project:'tool'}),auth,get active(){return active;},get serializations(){return serializations;}};
+}
+test('native generator authority is refused without executing its body or reading the backend',async()=>{
+ let assertionBodies=0,reads=0,rejected=false;const tools=new Map<string,any>();
+ try{
+  const gateway=new RepositoryReadGateway({bindings:[],assertCurrent:function*(){assertionBodies++;throw Error('denied');},manuals:{bindings:[{project:'tool',root:'C:/owned/tool',actorId:'owner',tenantId:'tenant'}],project:id=>({id,root:'C:/owned/tool'}),read:()=>{reads++;return{project:'tool',text:'SYNTHETIC_GENERATOR_UNCONFIRMED'};}}});
+  gateway.register({registerTool:(name:string,_definition:unknown,handler:any)=>tools.set(name,handler)}as unknown as McpServer,{actorId:'owner',tenantId:'tenant',audience,scopes:['tools:read','repositories:read'],expiresAt:Date.now()+60000},audience);
+  rejected=(await tools.get('mgr_repository_manual')({project:'tool',document:'index',startLine:1})).isError===true;
+ }catch{rejected=true;}
+ assert.equal(assertionBodies,0,'do not execute a lazy permission assertion');assert.equal(reads,0,'unconfirmed permission cannot reach its backend');assert.equal(rejected,true);
+});
+for(const kind of ['card','context']as const){
+ for(const mode of ['serialization','microtask']as const)test('standalone '+kind+' withholds final '+mode+' revocation',async()=>{
+  const f=standaloneFixture(kind,(n,state)=>{if(mode==='serialization'&&n===3)state.revoke();if(mode==='microtask'&&n===2)queueMicrotask(state.revoke);});
+  const result=await f.call();assert.equal(f.active,false);assert.equal(result.isError,true);assert.doesNotMatch(JSON.stringify(result),/SYNTHETIC_STANDALONE_READ/);
+ });
+ test('standalone '+kind+' retains original principal despite another enrolled actor at publication',async()=>{
+  const f=standaloneFixture(kind,(n,{auth})=>{if(n===3)auth.actorId='replacement';});const result=await f.call();assert.equal(f.auth.actorId,'replacement');assert.equal(result.isError,true);assert.doesNotMatch(JSON.stringify(result),/SYNTHETIC_STANDALONE_READ/);
+ });
+ test('standalone '+kind+' bounds the actual final serialized response',async()=>{
+  const f=standaloneFixture(kind,n=>n===3?'x'.repeat(12001):undefined);const result=await f.call();assert.equal(f.serializations,3);assert.equal(result.isError,true);assert.ok(Buffer.byteLength(JSON.stringify(result))<12000);
+ });
+ test('standalone '+kind+' still returns unchanged authorized bounded data',async()=>{
+  const f=standaloneFixture(kind),result=await f.call();assert.notEqual(result.isError,true);assert.match(result.content[0].text,/SYNTHETIC_STANDALONE_READ/);assert.ok(Buffer.byteLength(result.content[0].text)<=12000);assert.equal(f.auth.actorId,'owner');assert.equal(f.active,true);
+ });
+}

@@ -1,0 +1,164 @@
+{
+  "observedAt": "2026-12-05T10:24:52.711760+00:00",
+  "baseRevision": "fb625a392686a8ee438e2dd4bf7ad13d7d6acc21",
+  "sourcePins": "source-pins.json",
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "fullSourceTests": "node --import tsx --test --test-concurrency=2 test/*.test.ts",
+    "hostedSyntax": "npm run verify:hosted-artifacts",
+    "plugin": "npm run plugin:verify"
+  },
+  "environment": {
+    "MGR_ONE_TEST_ROOT": "exact tevin source above",
+    "MGR_CODE_MONSTER_TEST_ROOT": "exact codeMonster source above",
+    "MGR_SIGNME_IDENTIFIER_TEST_ROOT": "exact signme source above",
+    "MGR_CREATION_IDENTIFIER_TEST_ROOT": "exact creation source above",
+    "MGR_NAV_EVIDENCE_DIR": "this evidence directory",
+    "TEMP": "unchanged Windows NTFS temp",
+    "MGR_INTEGRATION_CORPUS": "existing original corpus source pinned above; read-only committed data, never workflow activation"
+  },
+  "owningSources": {
+    "tevin": {
+      "revision": "747f7b414e03040565d5e1ce55c85cc3ea16ee46",
+      "workingTreeClean": true
+    },
+    "codeMonster": {
+      "revision": "348b1f1c2d872729970a5d70e2a97b59816c67f6",
+      "workingTreeClean": true
+    },
+    "signme": {
+      "revision": "eaaf56a334772d987c74f8a445e87c79df047a2c",
+      "workingTreeClean": true
+    },
+    "creation": {
+      "revision": "cf33f221c1ab27f20aa649b67fdd212139bc82f2",
+      "workingTreeClean": true
+    },
+    "originalCorpus": {
+      "revision": "771be12145c2193af6efda167c6ebfc9f710b1b0",
+      "workingTreeClean": true
+    }
+  },
+  "testFiles": [
+    "test/action-sentinel.test.ts",
+    "test/agents-workflow-read.test.ts",
+    "test/authorization-clock.test.ts",
+    "test/contracts.test.ts",
+    "test/creation-mcp-tools.test.ts",
+    "test/department-context.test.ts",
+    "test/department-gateway.test.ts",
+    "test/department-receipt-binding.test.ts",
+    "test/department-resume.test.ts",
+    "test/ecosystem-catalog.test.ts",
+    "test/ecosystem-mcp-integration.test.ts",
+    "test/edge-shutdown.test.ts",
+    "test/edge-tcp-loopback.test.ts",
+    "test/engine.test.ts",
+    "test/forge-artifact-transfer.test.ts",
+    "test/forge-authority-lifecycle.test.ts",
+    "test/forge-biome.test.ts",
+    "test/forge-catalog.test.ts",
+    "test/forge-creator-plugin.test.ts",
+    "test/forge-creature.test.ts",
+    "test/forge-department.test.ts",
+    "test/forge-glb-boundary.test.ts",
+    "test/forge-history.test.ts",
+    "test/forge-human-lipsync.test.ts",
+    "test/forge-native-assets.test.ts",
+    "test/forge-request-binding.test.ts",
+    "test/forge-uv.test.ts",
+    "test/forge-world-composition.test.ts",
+    "test/forge-world.test.ts",
+    "test/http-auth.test.ts",
+    "test/http-shutdown.test.ts",
+    "test/integration-original-corpus.test.ts",
+    "test/jwt-verifier.test.ts",
+    "test/legacy-client.test.ts",
+    "test/legacy-dispatch.test.ts",
+    "test/legacy-event-read.test.ts",
+    "test/legacy-mcp-tools.test.ts",
+    "test/legacy-transport.test.ts",
+    "test/mcp-http.test.ts",
+    "test/model-router.test.ts",
+    "test/native-identifier-recovery.test.ts",
+    "test/oauth-metadata.test.ts",
+    "test/omnidev-client.test.ts",
+    "test/owner-department-client.test.ts",
+    "test/privacy-firewall.test.ts",
+    "test/rea-xray-plugin.test.ts",
+    "test/repository-handbook.test.ts",
+    "test/repository-manual-publication.test.ts",
+    "test/repository-manual-reader.test.ts",
+    "test/repository-manual-sdk-publication.test.ts",
+    "test/repository-manual-tools.test.ts",
+    "test/repository-read-cancellation.test.ts",
+    "test/repository-read-tools.test.ts",
+    "test/security-boundaries.test.ts",
+    "test/security-controller.test.ts",
+    "test/security-research.test.ts",
+    "test/signme-artifact.test.ts",
+    "test/source-navigation-integration.test.ts",
+    "test/tevin-owner-startup.test.ts",
+    "test/voice-fabric.test.ts",
+    "test/voice-profile-transport.test.ts"
+  ],
+  "intermediate": {
+    "tests": 426,
+    "passed": 426,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 68954.591,
+    "scope": "Standalone fence before the generator constructor successor; not the final source."
+  },
+  "final": {
+    "tests": 427,
+    "passed": 427,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 77806.1448,
+    "all21OptionalCasesEnabled": true,
+    "typecheckPassed": true,
+    "hostedSyntaxPassed": true,
+    "pluginVerificationPassed": true,
+    "mcpConfigured": false
+  },
+  "counterfactuals": {
+    "standalone": {
+      "tests": 10,
+      "positiveControlsPassed": 2,
+      "defectCasesFailed": 8,
+      "reportedBy": "coordinated reviewer; exact source/log custody retained"
+    },
+    "generator": {
+      "tests": 1,
+      "failed": 1,
+      "reportedBy": "coordinated reviewer; exact predecessor source/log custody retained"
+    }
+  },
+  "scope": "Actual gateway/functions; official SDK/HTTP adapters, loopback TCP, real owning source, Git and disposable NTFS SQLite. Model responses and principals injected. No owner/canonical/provider/device change.",
+  "findingState": "Standalone P1 publication plus generator callback contract repaired and locally verified. Not whole repository or production acceptance.",
+  "liveProviderCalls": 0,
+  "physicalDeviceCalls": 0,
+  "canonicalSourceAdopted": false,
+  "runtimeChanged": false,
+  "remaining": [
+    "root complete-source T05 release verification",
+    "coordinated canonical API/source adoption and actual owner journey",
+    "complete context task/memory continuation",
+    "remote growth observation and broader source/operation/maintenance audit",
+    "real provider/device/hosted/production acceptance"
+  ],
+  "repositoryIntegrity": {
+    "command": "python scripts/verify_repository.py",
+    "checks": 1165,
+    "failures": 0
+  },
+  "scanner": {
+    "engine": "Gitleaks8.30.0",
+    "scope": "all full changed payloads and expanded synthetic logs",
+    "findings": 0,
+    "newSuppressions": false,
+    "rulesChanged": false
+  }
+}

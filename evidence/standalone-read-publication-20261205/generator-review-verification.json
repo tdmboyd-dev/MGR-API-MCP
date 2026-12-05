@@ -1,0 +1,53 @@
+{
+  "atUTC": "2026-12-05T10:21:19.668475+00:00",
+  "candidateFiles": [
+    {
+      "path": "src/repository-read-tools.ts",
+      "sha256": "37a635c4ab72accef2566d24f694a83871b29de8a6b2a8c72180fac9fde1b896",
+      "immutable2467PreimageSha256": "b78e2f646e810cf70cab3926a35f48c333dc5aaf9d0c027b179b8501a1163573",
+      "frozenStandalonePreimageSha256": "75c8ceaf5ad7618bbbc0bbacc125b6801351a04b547334190aa584f5b65618b9"
+    },
+    {
+      "path": "test/repository-manual-publication.test.ts",
+      "sha256": "41f2b9779c20085bf656fdc58ea9c5f5e124a70a25ee6d8a5d2570f74484442f",
+      "immutable2467PreimageSha256": "e05eb796b57d41c29b7a7aa0d4a84eacc4d52704363fbb9653dfaf25e3e822f7",
+      "frozenStandalonePreimageSha256": "86bfa8a243bb5abbdebdc9f13f7d5faf5aa8f59d96bf662457804db35dd5abcf"
+    }
+  ],
+  "current": {
+    "args": [
+      "node",
+      "--import",
+      "file:///D:/MGR-Engineering/API-Manual-Read-Authority-20261205/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-reporter=tap",
+      "test/repository-manual-publication.test.ts"
+    ],
+    "counts": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "exitCode": 0,
+    "logSha256": "ca799ad3380fe8de6e6c093bb7e7c3e81b5f6e8cda9075bd368129ee884808bf"
+  },
+  "generatorCounterfactual": {
+    "sourceSha256": "75c8ceaf5ad7618bbbc0bbacc125b6801351a04b547334190aa584f5b65618b9",
+    "counts": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "exitCode": 1,
+    "logSha256": "23984e734d7a69b29f60f1fc4e83a57d39c43bea114b504c0513efb9d6a57895"
+  },
+  "standaloneCounterfactualPreservedAt": "D:\\MGR-Engineering\\API-Manual-Publication-Fix-20261205\\FINAL-VERIFICATION.json",
+  "scope": "Combined standalone publication fence plus only native-generator rejection; no assertion return-policy/paging/map changes",
+  "peerCanonicalSharedWrites": false,
+  "realProviderNativeRuntime": false,
+  "full416Duplicated": false
+}

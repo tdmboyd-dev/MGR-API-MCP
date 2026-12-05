@@ -1,0 +1,42 @@
+{
+  "baseRevision": "fb625a392686a8ee438e2dd4bf7ad13d7d6acc21",
+  "files": [
+    {
+      "path": "src/repository-read-tools.ts",
+      "sha256": "37a635c4ab72accef2566d24f694a83871b29de8a6b2a8c72180fac9fde1b896"
+    },
+    {
+      "path": "test/repository-manual-publication.test.ts",
+      "sha256": "41f2b9779c20085bf656fdc58ea9c5f5e124a70a25ee6d8a5d2570f74484442f"
+    },
+    {
+      "path": "test/source-navigation-integration.test.ts",
+      "sha256": "cb00b301aa59568e04f3e53dc614295465992df18f5d3a52ee1a8f18a3468f24"
+    },
+    {
+      "path": "src/authz.ts",
+      "sha256": "6b021fa64c90865ae1dfdf7630815b912d734738c1e335180279e2a71fd6ae2d"
+    },
+    {
+      "path": "src/http-auth.ts",
+      "sha256": "9ef9b1074d67c64f1148a44246ba341275dbcd4c928ca5a4a48f95e25f01cf38"
+    },
+    {
+      "path": "src/repository-manuals.mjs",
+      "sha256": "ba803b698f39f94777f330b2a382310aeaa270a18b000b265bf8da930caeedd8"
+    },
+    {
+      "path": "scripts/owner-department-client.ts",
+      "sha256": "d76886e91f83d242ea79b89281afb49e8bf5f17f658e8c55337afdcb89be3334"
+    }
+  ],
+  "exactTwoFileAdoption": true,
+  "preimageChecks": "Both original2467 and intermediate75c8/86bf predecessor images validated before adoption. Final37a635/41f2b9 matched reviewed packet.",
+  "readScope": {
+    "productionGateway": "full file, current diff and shared owner assertion contract",
+    "tests": "full updated manual publication regression file, source-navigation integration and manual SDK HTTP fixture",
+    "review": "received exact two-file packet and its counterfactual/current verification manifests; root reports independent review separately",
+    "wholeRepository": false
+  },
+  "canonicalSourceUnchanged": "a91705fcd7a123eb72536548f396a54d09088dc7"
+}
