@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-05",
+  "scope": "Existing native static GLB morph connected through the existing shared department gateway and Tevin workflow, not new geometry or whole Forge acceptance",
+  "sourcePins": [
+    {
+      "repository": "MGR-API-MCP",
+      "path": "src/forge-catalog-client.ts",
+      "sha256": "6fc86798eeedec620f7c09e27b3bb2e9e5c2b64d607ad011621804adf692b9cf"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "src/forge-department.ts",
+      "sha256": "9607e3c25f78d81700cf165250837d54cc2cab3260142fa4f0926efa33ee2d66"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "test/forge-morph-department.test.ts",
+      "sha256": "bc6a61d8fe423aabd782f621b2f392abb7ca26ca3712e9126161559ac7e02750"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "test/forge-native-assets.test.ts",
+      "sha256": "f3011677470b07cb83e03d52d5c6e7df316fb0890131161d1ac17b209f043eb8"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "test/forge-uv.test.ts",
+      "sha256": "3bc106d3e1aea1c80cd8b61a534120fdae90a2f74fcbb37860e73096ef34e270"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/forge-workflows.mjs",
+      "sha256": "fd441ad09e18020e0c2c89df11a3b1b67ce6b77d13e793a3d8e4066ae34427bc"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/department-capabilities.mjs",
+      "sha256": "5a28e8b6d4b0337e253de81c048c13ec63b8a9b968d795f87f219cd512127c54"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/department-conversation-ui.js",
+      "sha256": "fc7e33ef9b6c3501161e08a75066ad5be52f9da9f8599960a673305c0342f6b1"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/server.mjs",
+      "sha256": "2785b2e9d87884086c568a1f5ac04f693c8ea525650d354d70908432c6b12bf3"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/forge-workflows.test.mjs",
+      "sha256": "174ee0dd6119a0946e6c4911ab2674e576c76fe3bb9cb788fc00c0f469b3a022"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "web/department-conversation-ui.test.mjs",
+      "sha256": "f48c803321cf98bca3cee89bd2db42ab8977e806ab482f65e1b8b751ae858239"
+    },
+    {
+      "repository": "MGR-Reign",
+      "path": "scripts/qualification/owner-forge-morph-http.test.mjs",
+      "sha256": "c57834c7fb06295418332af865c019d33bccdb65d46184271a941c374a3def2e"
+    },
+    {
+      "repository": "MGR-API-MCP",
+      "path": "src/forge-asset-inputs.ts",
+      "sha256": "e8c8003d22a28c02d8cd41ec9b1b47cd12be75d53c36e29bb83618de905aad5a"
+    }
+  ],
+  "nativeSourceRevision": "b1bf0675a52d42234c75c3e0e46908dd515429e1",
+  "apiAffected": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0,
+    "files": 9
+  },
+  "ownerAffected": {
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "files": 3
+  },
+  "nativeTrials": [
+    {
+      "status": "failed",
+      "error": "ECONNRESET, exact stage not localized",
+      "testMs": 54229.1828,
+      "cleanup": "normal finally completed; no retained native job claimed"
+    },
+    {
+      "status": "passed",
+      "tests": 1,
+      "testMs": 15983.582,
+      "blender": "5.2.2 LTS",
+      "faces": 1280
+    },
+    {
+      "status": "passed",
+      "tests": 1,
+      "testMs": 17258.762,
+      "blender": "5.2.2 LTS",
+      "faces": 1280
+    }
+  ],
+  "artifactProof": {
+    "sourceSha256": "c2d8c1dea9df542b4ae31d104818318a779ad6d28867e61b0119955374b209e4",
+    "artifactSha256": "3b7aa046b98c0b2e10939eb7015bed5d9a94c2361fec158125c4626471c9898a",
+    "artifactBytes": 47528,
+    "operation": "forge.morph.create",
+    "input": {
+      "workspaceId": "personal-forge",
+      "sourceKind": "reconstruction",
+      "sourceRequestId": "owned-morph-source-001",
+      "expectedSha256": "c2d8c1dea9df542b4ae31d104818318a779ad6d28867e61b0119955374b209e4",
+      "morph": {
+        "width": 1.25,
+        "bend_degrees": -12.5
+      }
+    },
+    "nativeJobs": 2,
+    "modelFixtureCalls": 2,
+    "realProviderCalls": 0,
+    "restarted": true,
+    "sourcePreserved": true,
+    "blenderChecked": true
+  },
+  "typecheck": "passed",
+  "canonicalChanged": false,
+  "remaining": [
+    "Root focused review/integration and full release gate",
+    "Everyday owner/live-model/browser acceptance",
+    "First-trial unlocalized connection reset reliability diagnosis",
+    "Native saved-asset discovery for conversational selection beyond exact supplied references",
+    "Native rig/animation/shape-target morph support and full Forge requirements",
+    "Repository read/revision/batch storage admission and retirement audit assigned next"
+  ],
+  "repositoryIntegrity": {
+    "scope": "Shared research repository integrity, not product acceptance",
+    "checks": 1209,
+    "failures": 0,
+    "status": "PASS"
+  },
+  "ownerHandoff": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  }
+}

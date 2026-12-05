@@ -3,7 +3,7 @@ import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import {types} from 'node:util';
 import {forgeWorldInput,forgeCreatureInput,forgeBiomeInput,forgeHumanInput,forgeCompositionInput} from './forge-inputs.js';
-import {forgeUvInput,type ForgeNativeRequestVerification} from './forge-asset-inputs.js';
+import {forgeUvInput,forgeMorphInput,type ForgeNativeRequestVerification} from './forge-asset-inputs.js';
 import {forgeArtifactByteLimit,type ForgeCatalogClient} from './forge-catalog-client.js';
 import {inspectForgeGlb} from './forge-glb.js';
 const workspace=z.string().regex(/^[a-zA-Z0-9_.:-]{1,128}$/),requestId=z.string().regex(/^[A-Za-z0-9_-]{12,100}$/);
@@ -16,6 +16,9 @@ export const forgeDepartmentCommands=[
  z.object({operation:z.literal('forge.uv.create'),requestId,input:forgeUvInput.pick({atlasSize:true,padding:true})
   .extend({workspaceId:workspace,sourceRequestId:requestId,expectedSha256:forgeUvInput.shape.expectedSha256,
    layout:forgeUvInput.shape.layout.unwrap()}).strict()}).strict(),
+ z.object({operation:z.literal('forge.morph.create'),requestId,input:z.object({workspaceId:workspace,
+  sourceKind:z.enum(['world','creature','biome','human','composed','reconstruction','morph','uv']),sourceRequestId:requestId,
+  expectedSha256:forgeMorphInput.shape.expectedSha256,morph:forgeMorphInput.shape.morph}).strict()}).strict(),
 ] as const;
 export const forgeDepartmentCommand=z.discriminatedUnion('operation',forgeDepartmentCommands);
 export type ForgeDepartmentCommand=z.infer<typeof forgeDepartmentCommand>;
@@ -32,6 +35,13 @@ export class ForgeDepartmentAdapter{
  }
  private async original(raw:ForgeDepartmentCommand):Promise<{command:ForgeDepartmentCommand;request:ForgeNativeRequestVerification}>{
   const c=forgeDepartmentCommand.parse(raw);if(c.input.workspaceId!==this.#workspace)throw Error('Forge workspace not enrolled');
+  if(c.operation==='forge.morph.create'){
+   if(!this.#client.resolveMorphSource||!this.#client.createMorph)throw Error('Forge morph adapter unavailable');
+   const {sourceKind,sourceRequestId,expectedSha256,morph}=c.input;
+   const source=await this.#client.resolveMorphSource({kind:sourceKind,requestId:sourceRequestId,expectedSha256});
+   if(source.sha256!==expectedSha256)throw Error('Forge morph source digest mismatch');
+   return {command:frozen(c),request:frozen({kind:'morph',input:forgeMorphInput.parse({requestId:c.requestId,glbBase64:source.blobBase64,expectedSha256,morph})})};
+  }
   if(c.operation==='forge.uv.create'){
    if(!this.#client.resolveUvSource||!this.#client.createUv)throw Error('Forge UV adapter unavailable');
    const {sourceRequestId,expectedSha256,atlasSize,padding,layout}=c.input;
@@ -47,7 +57,7 @@ export class ForgeDepartmentAdapter{
  async execute(raw:ForgeDepartmentCommand,preDispatch?:()=>void){
   const {command:c,request:r}=await this.original(raw);
   if(preDispatch!==undefined){if(typeof preDispatch!=='function'||types.isAsyncFunction(preDispatch)||types.isGeneratorFunction(preDispatch))throw Error('Forge synchronous dispatch fence required');const value=preDispatch();if(types.isPromise(value))Reflect.apply(Promise.prototype.then,value,[()=>{},()=>{}]);if(value!==undefined)throw Error('Forge synchronous dispatch fence required');}
-  switch(r.kind){case 'world':await this.#client.createWorld!(r.input);break;case 'creature':{const {morph,...input}=r.input;await this.#client.createCreature!(frozen({...input,...(morph===undefined?{}:{morph})}));break;}case 'biome':await this.#client.createBiome!(r.input);break;case 'human':await this.#client.startHumanLipSync!(r.input);break;case 'composed':await this.#client.createComposition!(r.input);break;case 'uv':await this.#client.createUv!(r.input);break;default:throw Error('Unsupported Forge department dispatch');}
+  switch(r.kind){case 'world':await this.#client.createWorld!(r.input);break;case 'creature':{const {morph,...input}=r.input;await this.#client.createCreature!(frozen({...input,...(morph===undefined?{}:{morph})}));break;}case 'biome':await this.#client.createBiome!(r.input);break;case 'human':await this.#client.startHumanLipSync!(r.input);break;case 'composed':await this.#client.createComposition!(r.input);break;case 'uv':await this.#client.createUv!(r.input);break;case 'morph':await this.#client.createMorph!(r.input);break;default:throw Error('Unsupported Forge department dispatch');}
   return this.inspect(c,false);
  }
  async status(raw:ForgeDepartmentCommand){return this.inspect(raw,false);}

@@ -1,0 +1,14 @@
+{
+  "apiCwd": "D:\\MGR-Engineering\\API-Manual-Read-Authority-20261205",
+  "apiTests": "node --import tsx --test test/forge-morph-department.test.ts test/forge-department.test.ts test/forge-uv.test.ts test/forge-native-assets.test.ts test/forge-authority-lifecycle.test.ts test/forge-history.test.ts test/forge-request-binding.test.ts test/forge-artifact-transfer.test.ts test/forge-glb-boundary.test.ts",
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "ownerCwd": "D:\\MGR-Engineering\\Tevin-Account-Usage-20261205",
+  "ownerTests": "node --test web/forge-workflows.test.mjs web/department-conversation-ui.test.mjs web/department-delegation.test.mjs",
+  "native": "node --import file:///D:/MGR-Engineering/API-Manual-Read-Authority-20261205/node_modules/tsx/dist/loader.mjs --test scripts/qualification/owner-forge-morph-http.test.mjs",
+  "environment": {
+    "MGR_OWNER_EDGE_ROOT": "D:\\MGR-Engineering\\API-Manual-Read-Authority-20261205",
+    "MGR_OWNER_CREATION_ROOT": "C:/Users/cool/Documents/Codex/Projects/MGR-CREATE-Os",
+    "MGR_TEST_BLENDER": "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe",
+    "MGR_OWNER_FORGE_EVIDENCE": "Use a fresh output directory under evidence/forge-morph-integration-20261205; existing export directories refuse overwrite."
+  }
+}

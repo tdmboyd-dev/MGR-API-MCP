@@ -1,4 +1,4 @@
-/** Bounded native asset inputs; separate from ONE's five-operation department union. */
+/** Bounded native asset inputs; department workflows resolve saved source references. */
 import * as z from 'zod/v4';
 import {forgeCreatureInput,forgeVerifyInput} from './forge-inputs.js';
 

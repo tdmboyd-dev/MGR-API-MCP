@@ -75,6 +75,7 @@ export interface ForgeCatalogClient {
   morphStatus?(requestId:string):Promise<Record<string,unknown>>;
   createUv?(input:ForgeUvInput):Promise<Record<string,unknown>>;
   resolveUvSource?(source:{requestId:string;expectedSha256:string}):Promise<ForgeArtifactProof>;
+  resolveMorphSource?(source:{kind:ForgeSavedKind;requestId:string;expectedSha256:string}):Promise<ForgeArtifactProof>;
   uvStatus?(requestId:string):Promise<Record<string,unknown>>;
   search(input:ForgeCatalogSearch):Promise<Record<string,unknown>>;
   createWorld?(input:{requestId:string;edits:ForgeWorldEdits}):Promise<Record<string,unknown>>;
@@ -169,6 +170,15 @@ export class ForgeStudioCatalogClient implements ForgeCatalogClient {
       throw Error('Saved UV source does not match approved reconstruction identity');
     const proof=await this.readArtifact({kind:'reconstruction',jobId:saved.job_id,expectedSha256:source.expectedSha256});
     if(proof.bytes!==saved.asset_bytes)throw Error('Saved UV source byte count changed');
+    return proof;
+  }
+  async resolveMorphSource(source:{kind:ForgeSavedKind;requestId:string;expectedSha256:string}):Promise<ForgeArtifactProof>{
+    if(!/^[a-f0-9]{64}$/.test(source.expectedSha256))throw Error('Invalid morph source digest');
+    const saved=await this.reopenSavedJob({kind:source.kind,requestId:source.requestId});
+    const fields={world:['world_sha256','world_bytes'],creature:['creature_sha256','creature_bytes'],biome:['biome_sha256','biome_bytes'],human:['human_sha256','human_bytes'],composed:['combined_world_sha256','combined_bytes'],reconstruction:['asset_sha256','asset_bytes'],morph:['asset_sha256','asset_bytes'],uv:['asset_sha256','asset_bytes']}[source.kind];
+    if(!fields||saved.status!=='MATERIALIZED'||saved.request_id!==source.requestId||saved[fields[0]!]!==source.expectedSha256||typeof saved.job_id!=='string')throw Error('Saved morph source does not match approved identity');
+    const proof=await this.readArtifact({kind:source.kind,jobId:saved.job_id,expectedSha256:source.expectedSha256});
+    if(proof.bytes!==saved[fields[1]!])throw Error('Saved morph source byte count changed');
     return proof;
   }
   async uvStatus(requestId:string):Promise<Record<string,unknown>>{
