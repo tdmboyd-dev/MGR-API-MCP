@@ -1,0 +1,23 @@
+{
+  "apiFiles": {
+    "src/repository-read-tools.ts": "e8acfe117403a50292186d3bc434783771e0c7e4ea6e6f64bc5763ec0c105c00",
+    "src/repository-context-page.ts": "817fe31594f65ef251a00e8ad531a4c7f52cfa7ae88a5508df4cadc54fffec41",
+    "scripts/owner-department-client.ts": "7e97cfe009a130c1e6d72832f49358f72e014712065453f66a2333207b55b112",
+    "test/repository-context-page.test.ts": "99078d21e043db4dd874e508ee28a52b53ddfc8b943d205a02fe1fdb55cfec27",
+    "test/repository-context-native-integration.test.ts": "77d5542c062926cbaac4daa2fae82d53b9ff909e9ae8dbe1bc9d5810230a49de"
+  },
+  "tevinBaseRevision": "747f7b414e03040565d5e1ce55c85cc3ea16ee46",
+  "tevinFiles": {
+    "web/owner-repository-connection.mjs": "288738bbccad9a98185b3802a4e6f6789fca3b1ce1ba2ad825896879efe889d8",
+    "web/repository-read-contract.mjs": "4f24b745f57888e51b74bb08bafd1fd045ae9dea022879f0868245f2b9654fe5",
+    "web/repository-context-continuation.mjs": "ca76a8dc8e21ee08eb3ec6ced2b7e66d6002224ef4fce7e5a388958c1ca10751",
+    "web/repository-context-continuation.test.mjs": "64f4abfa414999ccf5e042a4a3559d23b4c1dece70308e5ef2ea4a8a77fcc8ed"
+  },
+  "nativeBackpack": {
+    "revision": "07e4a271d233975de9f2f5d5fde43d0cc82ee45a",
+    "trackedSourceUnchanged": true,
+    "preexistingUnrelatedChanges": "HANDOFF.md and untracked evidence/native-080-20261102 retained, not read as acceptance or changed",
+    "engineSha256": "bfadab5088a2befdaa454218cf67842638e05a1fd5be767a373e7cf75f51f5d3"
+  },
+  "sourceBaseRevision": "975fa8f27d4116591faaddef9fa53f0848ce7f5b"
+}

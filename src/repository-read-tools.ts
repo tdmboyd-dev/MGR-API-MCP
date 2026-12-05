@@ -4,12 +4,16 @@ import {createHash} from 'node:crypto';
 import type {McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import {authorizeTool,type AuthContext} from './authz.js';
+import {contextReadInput,readContextPage} from './repository-context-page.js';
 
 export interface RepositoryBinding {project:string;root:string;tenantId:string;actorId:string}
 export interface RepositoryReadBackend {
  project(project:string):{id:string;root:string;[key:string]:unknown};
  capabilityCard(project:string):any;
  context(project:string):any;
+ listTasks?(project:string,options:{offset:number;limit:number}):any;
+ report?(task:string):any;
+ memoryPage?(project:string,query:string,options:{offset:number;limit:number}):any;
 }
 export interface RepositoryReadOptions {
  backpack?:RepositoryReadBackend;
@@ -59,9 +63,12 @@ export class RepositoryReadGateway {
   // A bounded projection preserves source identity and states its omissions.
   const originalSha256=digest(value);
   if(kind==='card'&&value.card){const c=value.card;value={project:id,status:value.status,path:value.path,sha256:value.sha256,card:{id:c.id,name:c.name,purpose:c.purpose,reviewStatus:c.reviewStatus,authority:c.authority,useWhen:c.useWhen,doNotUseWhen:c.doNotUseWhen,interfaces:c.interfaces,costs:c.costs,limitations:c.limitations,evidenceCount:c.evidence?.length??0},boundary:value.boundary};}
-  if(kind==='context')value={version:value.version,project:{id:value.project.id,name:value.project.name,purpose:value.project.purpose},scan:value.scan,tasks:value.tasks.slice(0,5),memories:value.memories.slice(0,4),sourceCoverage:value.sourceCoverage,pagination:value.pagination,omittedTasks:Math.max(0,value.tasks.length-5),omittedMemories:Math.max(0,value.memories.length-4),trust:value.trust};
-  const result={project:id,kind,data:value,projection:{originalSha256,fullRecordReturned:false,omissions:kind==='card'?'Detailed evidence records and nonessential card fields omitted; original card hash retained.':'At most five tasks and four memories; direct project root omitted; source coverage may include scoped relative paths.'},authority:'Read-only evidence. Descriptions and matching hashes grant no execution authority.'};
-  if(Buffer.byteLength(JSON.stringify(result))>12000)throw Error('Repository result exceeds bounded projection; narrow the request');
+  if(kind==='context')value={version:value.version,project:{id:value.project.id,name:value.project.name,purpose:value.project.purpose},scan:value.scan,tasks:value.tasks.slice(0,5),memories:value.memories.slice(0,4),sourceCoverage:value.sourceCoverage,pagination:value.pagination,omittedTasks:Math.max(0,value.tasks.length-5),omittedMemories:Math.max(0,value.memories.length-4),...(backend.listTasks&&backend.report&&backend.memoryPage?{pageRequests:[{project:id,collection:'tasks',offset:0},{project:id,collection:'memories',offset:0}]}:{}),trust:value.trust};
+  let result={project:id,kind,data:value,projection:{originalSha256,fullRecordReturned:false,omissions:kind==='card'?'Detailed evidence records and nonessential card fields omitted; original card hash retained.':'Preview only; use native pageRequests for complete task and memory records. Direct project root omitted; source coverage may include scoped relative paths.'},authority:'Read-only evidence. Descriptions and matching hashes grant no execution authority.'};
+  if(Buffer.byteLength(JSON.stringify(result))>12000){
+   if(kind!=='context'||!value.pageRequests)throw Error('Repository result exceeds bounded projection; narrow the request');
+   result={...result,data:{project:{id},tasks:[],memories:[],pageRequests:value.pageRequests,previewUnavailable:'response-too-large',omittedTasks:value.tasks.length+value.omittedTasks,omittedMemories:value.memories.length+value.omittedMemories}};
+  }
   this.guard(auth,audience,id,before.principal);return result;
  }
  register(server:McpServer,auth:AuthContext,audience:string){
@@ -100,7 +107,13 @@ export class RepositoryReadGateway {
   const tool=(name:string,kind:'card'|'context')=>server.registerTool(name,{description:'Read one currently owner-bound repository '+kind+'. No jobs, writes, execution or grants.',inputSchema:input,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},async({project})=>{
    try{const original=this.guard(auth,audience,project).principal;const result=await this.read(auth,audience,project,kind);const text=JSON.stringify(result);if(Buffer.byteLength(text)>12000)throw Error('Repository result exceeds bounded projection');this.guard(auth,audience,project,original);return {content:[{type:'text' as const,text}]};}catch{return {isError:true,content:[{type:'text' as const,text:'Repository read unavailable, unauthorized, stale or beyond its bound. No work was executed.'}]};}
   });
-  tool('mgr_backpack_capability_card','card');tool('mgr_backpack_context','context');
+  tool('mgr_backpack_capability_card','card');
+  server.registerTool('mgr_backpack_context',{description:'Read a context preview or all native task/memory records through bounded JSON fragments. Follow nextRequest; these are live pages, not a snapshot.',inputSchema:contextReadInput,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},async raw=>{
+   try{const args=contextReadInput.parse(raw),original=this.guard(auth,audience,args.project).principal;
+    const result='collection'in args?await readContextPage(this.options.backpack!,args,()=>this.guard(auth,audience,args.project,original)):await this.read(auth,audience,args.project,'context');
+    const text=JSON.stringify(result);if(Buffer.byteLength(text)>12000)throw Error('Context response exceeds byte bound');this.guard(auth,audience,args.project,original);return{content:[{type:'text' as const,text}]};
+   }catch{return{isError:true,content:[{type:'text' as const,text:'Repository read unavailable, unauthorized, stale or beyond its bound. No work was executed.'}]};}
+  });
   server.registerTool('mgr_backpack_capability_map',{description:'List only this authenticated owner’s configured repository cards. A map is discovery, never authority.',inputSchema:z.object({}).strict(),annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},async()=>{
    try{this.assertCurrent();authorizeTool(auth,audience,['tools:read','repositories:read']);const principal=JSON.stringify([auth.tenantId,auth.actorId]);const bindings=this.bindings.filter(b=>b.actorId===auth.actorId&&b.tenantId===auth.tenantId);if(!bindings.length)throw Error('No authorized projects');const entries=[];for(const b of bindings){const result=await this.read(auth,audience,b.project,'card');const c=result.data.card;entries.push({project:b.project,status:result.data.status,cardSha256:result.data.sha256,name:c?.name,purpose:c?.purpose,reviewStatus:c?.reviewStatus,dispatchAllowed:false});}const text=JSON.stringify({entries,authority:'Source-linked descriptions only; jobs and execution are not enabled by this read.'});for(const b of bindings)this.guard(auth,audience,b.project);if(JSON.stringify([auth.tenantId,auth.actorId])!==principal)throw Error('Repository principal changed');return {content:[{type:'text' as const,text}]};}catch{return {isError:true,content:[{type:'text' as const,text:'Repository map unavailable or unauthorized.'}]};}
   });

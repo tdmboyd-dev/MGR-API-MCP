@@ -1,3 +1,9 @@
+## Complete task/memory context pages — December 5, 2026
+
+Implemented native collection reads beyond the5task/4memory preview and first100record export. Existing context tool/client reuse listTasks/report/memoryPage; one record per response, digest-pinned Unicode-safe JSON fragments for long records, no total-row cutoff, unchanged12000byte bound/authority fences. Oversized previews still return both collection starts. Tevin follows exact context references and preserves read receipts; live ordered collection semantics are explicit, no snapshot claim.
+
+Actual native proof117tasks/109memories/235fragments through SDK/authenticatedTCP/TevinSQLite reopening, unchanged Backpack ledger,0model/provider/device calls. API437pass/0fail/0skip; finalONE32pass and native1pass qualify the later JSON property-order refinement separately. [Commands, source pins, scope and failed-before proof](evidence/context-record-pages-20261205/REPORT.md). Canonical API/Tevin and root's frozen release inputs unchanged; review/adoption/live/production acceptance and original broader scope remain open.
+
 ## Backpack final publication repair — December 5, 2026
 
 The independently reproduced standalone card/context P1 and native-generator assertion gap are repaired and locally verified. Exact original principal is captured before awaiting; final serialized text is byte-checked and current authority/principal rechecked before return. Native generator assertions are rejected before body/backend execution. Existing gateway/owner model remains; no new grants or execution routes.

@@ -1,0 +1,85 @@
+{
+  "observedAt": "2026-12-05T10:39:54.266749+00:00",
+  "sourcePins": "source-pins.json",
+  "red": {
+    "tests": 9,
+    "passed": 3,
+    "failed": 6,
+    "scope": "new gateway paging tests before implementation; fixture failure logs retained, not a whole baseline gate"
+  },
+  "fullApi": {
+    "command": "node --import tsx --test --test-concurrency=2 test/*.test.ts",
+    "tests": 437,
+    "passed": 437,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 79600.8388,
+    "sourceEnvironment": [
+      "MGR_ONE_TEST_ROOT",
+      "MGR_CODE_MONSTER_TEST_ROOT",
+      "MGR_SIGNME_IDENTIFIER_TEST_ROOT",
+      "MGR_CREATION_IDENTIFIER_TEST_ROOT",
+      "MGR_INTEGRATION_CORPUS",
+      "MGR_BACKPACK_TEST_ROOT"
+    ],
+    "sourceStability": "API source stable. Final ONE helper JSON property-order compatibility refinement occurred during this run; final32checks and finalnative journey below qualify that exact successor separately."
+  },
+  "finalOwner": {
+    "command": "MGR_CM_ROOT=<existing Code Monster> node --test web/repository-context-continuation.test.mjs web/owner-repository-connection.test.mjs web/owner-repository-windows.test.mjs",
+    "tests": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "finalNative": {
+    "command": "MGR_ONE_TEST_ROOT=<Tevin source above> MGR_BACKPACK_TEST_ROOT=<native Backpack> node --import tsx --test test/repository-context-native-integration.test.ts",
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 7906.5408,
+    "tasks": 117,
+    "memories": 109,
+    "fragments": 235,
+    "tevinSQLiteReopenedMidRecord": true,
+    "backpackLedgerUnchanged": true,
+    "modelCalls": 0,
+    "fixtureDatabase": "ordinary Windows NTFS temp; normal cleanup verified"
+  },
+  "typecheckPassed": true,
+  "semantics": {
+    "recordsPerResponse": 1,
+    "recordFragmentCharacters": 2000,
+    "transportBoundBytes": 12000,
+    "totalCollectionCutoff": null,
+    "snapshotClaimed": false,
+    "recordFragmentsDigestPinned": true,
+    "oversizedPreview": "minimal overview plus complete collection start requests",
+    "reusesNativeMethods": [
+      "listTasks",
+      "report",
+      "memoryPage"
+    ],
+    "sourceOrAuthorityWritesDuringReads": 0
+  },
+  "canonicalOrProviderDeviceChange": false,
+  "wholeProductAcceptance": false,
+  "remaining": [
+    "coordinated root review/adoption after actual release gate",
+    "live owner/model/production acceptance",
+    "collection pages reflect live ordered native state; no snapshot or concurrent mutation completeness guarantee",
+    "broader original tool/remote growth/maintenance scope"
+  ],
+  "repositoryIntegrity": {
+    "checks": 1175,
+    "failures": 0,
+    "command": "python scripts/verify_repository.py"
+  },
+  "scanner": {
+    "engine": "Gitleaks8.30.0",
+    "scope": "full changed payloads and expanded synthetic logs",
+    "findings": 0,
+    "newSuppressions": false,
+    "rulesChanged": false
+  }
+}

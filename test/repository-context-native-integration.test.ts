@@ -1,0 +1,27 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,realpathSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,resolve,dirname,basename} from 'node:path';import {pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';
+import {RepositoryReadGateway} from '../src/repository-read-tools.js';import {createLocalDepartmentEdge} from '../src/local-department-edge.js';import {createOwnerDepartmentClient} from '../scripts/owner-department-client.js';
+const one=process.env.MGR_ONE_TEST_ROOT,backpack=process.env.MGR_BACKPACK_TEST_ROOT;
+test('native Backpack all-record context -> actual SDK/TCP -> Tevin saved receipts and restart',{skip:!one||!backpack,timeout:120000},async t=>{
+ const load=(root:string,file:string)=>import(pathToFileURL(resolve(root,file)).href),[{Backpack},{ReignStore},{ExecutionCoordinator},{createOwnerRepositoryConnection}]=await Promise.all([load(backpack!,'src/engine.js'),load(one!,'web/durable-store.mjs'),load(one!,'web/execution-coordinator.mjs'),load(one!,'web/owner-repository-connection.mjs')]);
+ const home=mkdtempSync(join(tmpdir(),'native-context-pages-')),source=join(home,'source'),dataDir=join(home,'backpack');mkdirSync(source);writeFileSync(join(source,'README.md'),'Owned disposable context fixture');let engine:any,store:any,connection:any,edge:any,client:any,active=true;
+ const current=()=>{if(!active)throw Error('owned context withdrawn');};
+ t.after(async()=>{connection?.close();await client?.close();await edge?.close();if(store?.db.isOpen)store.close();engine?.close();assert.equal(dirname(realpathSync(home)),realpathSync(tmpdir()));assert.ok(basename(home).startsWith('native-context-pages-'));rmSync(home,{recursive:true,force:true});});
+ engine=new Backpack({dataDir,roots:[source]});engine.register({id:'source',root:source,purpose:'Owned context paging fixture',owner:'owned'});
+ for(let i=0;i<117;i++)engine.createTask({project:'source',id:'task-'+String(i).padStart(3,'0'),title:'Owned task '+i,checks:Array.from({length:i===0?4:1},(_,j)=>({id:'check-'+j,description:i===0?'Large owned check '.repeat(200):'Owned check',level:'local'}))});
+ for(let i=0;i<109;i++)engine.remember({project:'source',key:'memory-'+String(i).padStart(3,'0'),text:i===0?'😀'.repeat(1999):'Owned memory '+i,source:'README.md'});
+ const beforeLedger=engine.db.prepare('SELECT count(*) n FROM ledger').get().n;
+ const gateway=new RepositoryReadGateway({backpack:engine,bindings:[{project:'source',root:engine.project('source').root,tenantId:'tenant',actorId:'owner'}],assertCurrent:current,registerSourceTools:()=>{}});
+ edge=createLocalDepartmentEdge({port:0,accessToken:'OWNED_CONTEXT_ONLY_TOKEN_1234567890123456',expiresAt:Date.now()+180000,tenantId:'tenant',actorId:'owner',repositories:gateway});await new Promise<void>(r=>edge.server.listen(0,'127.0.0.1',r));
+ client=createOwnerDepartmentClient({endpoint:edge.baseUrl+'/mcp',accessToken:'OWNED_CONTEXT_ONLY_TOKEN_1234567890123456',tenantId:'tenant',actorId:'owner',assertCurrent:current});
+ const open=async(enroll:boolean)=>{store=new ReignStore(join(home,'tevin.sqlite'));const coordinator=new ExecutionCoordinator(store);if(enroll)coordinator.enrollFreshHost(coordinator.hostContext());connection=await createOwnerRepositoryConnection({store,coordinator,client,projects:['source']});};await open(true);
+ const preview=await connection.read({operation:'context',project:'source',symbol:''});assert.equal(preview.data.nextRequests.length,2);assert.equal(preview.data.data.previewUnavailable,'response-too-large');
+ let fragments=0,restarted=false;const totals:any={};
+ for(const first of preview.data.nextRequests){let request=first,text='',records:any[]=[];while(request){const r=await connection.read(request),record=r.data.record;assert.ok(Buffer.byteLength(JSON.stringify(r.data))<12000);fragments++;if(record){text+=record.text;if(record.end===record.totalCharacters){assert.equal(createHash('sha256').update(text).digest('hex'),record.sha256);records.push(JSON.parse(text));text='';}}
+   if(!restarted&&r.data.nextRequest&&record?.end<record?.totalCharacters){const receiptId=r.receiptId,next=r.data.nextRequest;connection.close();store.close();await open(false);assert.ok(store.db.prepare('SELECT payload FROM receipts WHERE id=?').get(receiptId));request=next;restarted=true;}else request=r.data.nextRequest;
+   assert.ok(fragments<300,'finite fixture reaches collection end');
+  }const collection=first.symbol.includes(':tasks:')?'tasks':'memories';totals[collection]=records.length;assert.equal(new Set(records.map(r=>r.task??r.key)).size,records.length);}
+ assert.deepEqual(totals,{tasks:117,memories:109});assert.equal(restarted,true);assert.equal(engine.db.prepare('SELECT count(*) n FROM ledger').get().n,beforeLedger);
+ const successes=()=>store.db.prepare("SELECT count(*) n FROM receipts WHERE json_extract(payload,'$.execution')='read-only-repository-evidence'").get().n,beforeDenied=successes();active=false;await assert.rejects(connection.read(preview.data.nextRequests[0]));assert.equal(successes(),beforeDenied);
+ console.log(JSON.stringify({nativeTasks:117,nativeMemories:109,fragments,restarted,sourceLedgerUnchanged:true,sourceWritesDuringReads:0,modelCalls:0,scope:'Actual native Backpack/official SDK/authenticated TCP/Tevin receipts/NTFS SQLite restart; fixture data and authority, no model/provider/device or canonical change.'}));
+});
