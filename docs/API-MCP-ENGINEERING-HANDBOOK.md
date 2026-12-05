@@ -1,3 +1,9 @@
+## Optional source integration — December 5, 2026
+
+Current serial owning-source qualification: 36 tests passed, 0 failed, 0 skipped, covering 20 of the prior 21 optional cases; the Code Monster test contains 27 journey assertions. Actual Tevin startup/SDK, native SignMe/Creation and authenticated HTTP → compiler worker → saved SQLite → restart/replay are verified with disposable stores and injected models. The old source-change exception assertion was corrected to validate current structured refusal and its unconfirmed receipt; initial failure retained. [Exact source, commands and proof](../evidence/optional-source-integration-20261205/REPORT.md).
+
+**Open P1:** independent review of2467 found a later standalone Backpack card/context serialization/async publication hole. The coordinated security reviewer owns repair; this batch does not close it. Canonical API/Tevin remain unchanged. One original licensed-corpus optional case is not freshly qualified; prior416full-suite result remains its original dated scope. Original requirements and production obligations remain.
+
 ## Current shared-read authority contract — December5,2026
 
 `RepositoryReadGateway` captures admitted manual bindings immutably. Manual/card/context reads recheck current owner authorization, token expiry and original principal after root lookup and before publication. Manual/map serialization runs before the final fence. Auth functions refuse non-finite/negative epoch time; normal scopes/audience/expiry behavior remains. No new tool execution or provider contract. [Source/local proof and remaining adoption](../evidence/manual-read-authority-20261205/REPORT.md). Earlier dated baselines remain historical.

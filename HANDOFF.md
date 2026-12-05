@@ -1,3 +1,9 @@
+## Optional source integration — December 5, 2026
+
+Current serial owning-source qualification: 36 tests passed, 0 failed, 0 skipped, covering 20 of the prior 21 optional cases; the Code Monster test contains 27 journey assertions. Actual Tevin startup/SDK, native SignMe/Creation and authenticated HTTP → compiler worker → saved SQLite → restart/replay are verified with disposable stores and injected models. The old source-change exception assertion was corrected to validate current structured refusal and its unconfirmed receipt; initial failure retained. [Exact source, commands and proof](evidence/optional-source-integration-20261205/REPORT.md).
+
+**Open P1:** independent review of2467 found a later standalone Backpack card/context serialization/async publication hole. The coordinated security reviewer owns repair; this batch does not close it. Canonical API/Tevin remain unchanged. One original licensed-corpus optional case is not freshly qualified; prior416full-suite result remains its original dated scope. Original requirements and production obligations remain.
+
 ## Shared manual/read publication authority — December5,2026
 
 Asynchronous authority checks are now explicitly refused at this read boundary; a Promise/thenable is not a completed permission check. The failed regression and repaired no-read behavior are preserved in the current report.

@@ -1,0 +1,98 @@
+{
+  "observedAt": "2026-12-05T10:13:08.112255+00:00",
+  "source": {
+    "tevin": {
+      "revision": "747f7b414e03040565d5e1ce55c85cc3ea16ee46",
+      "workingTreeClean": true
+    },
+    "codeMonster": {
+      "revision": "348b1f1c2d872729970a5d70e2a97b59816c67f6",
+      "workingTreeClean": true
+    },
+    "signme": {
+      "revision": "eaaf56a334772d987c74f8a445e87c79df047a2c",
+      "workingTreeClean": true
+    },
+    "creation": {
+      "revision": "cf33f221c1ab27f20aa649b67fdd212139bc82f2",
+      "workingTreeClean": true
+    }
+  },
+  "testFiles": {
+    "test/source-navigation-integration.test.ts": "cb00b301aa59568e04f3e53dc614295465992df18f5d3a52ee1a8f18a3468f24",
+    "test/owner-department-client.test.ts": "469cf5038d106d2e3b267dd312075346f3a654796d6571664d2480000983e1f4",
+    "test/tevin-owner-startup.test.ts": "b5dda6bbefc962618627907e8804863db3a4e297a709c7e2e40b49778833222a",
+    "test/native-identifier-recovery.test.ts": "34b28b08d823309f44ba8f47f976a445171c0d870f72afdb6593a7fb0fd2b380"
+  },
+  "commands": [
+    "node --import tsx --test --test-concurrency=1 test/tevin-owner-startup.test.ts test/owner-department-client.test.ts",
+    "node --import tsx --test --test-concurrency=1 test/native-identifier-recovery.test.ts",
+    "node --import tsx --test --test-concurrency=1 test/source-navigation-integration.test.ts",
+    "npm run typecheck"
+  ],
+  "environmentContract": {
+    "MGR_ONE_TEST_ROOT": "exact tevin source above",
+    "MGR_CODE_MONSTER_TEST_ROOT": "exact codeMonster source above",
+    "MGR_SIGNME_IDENTIFIER_TEST_ROOT": "exact signme source above",
+    "MGR_CREATION_IDENTIFIER_TEST_ROOT": "exact creation source above",
+    "MGR_NAV_EVIDENCE_DIR": "this evidence directory",
+    "TEMP": "unchanged Windows NTFS temp"
+  },
+  "results": {
+    "ownerSdkAndStartup": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeIdentifiers": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "navigation": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "journeyChecks": 27
+    },
+    "typecheckPassed": true,
+    "originalOptionalCasesQualified": 20,
+    "originalOptionalCasesTotal": 21,
+    "remainingOptionalCase": "Original licensed integration corpus fixture has not been located in the known owning checkouts. Historical original-corpus proof retained; not newly passed."
+  },
+  "initialFailure": {
+    "tests": 1,
+    "failed": 1,
+    "reason": "Stale fixture expected throw; real Tevin returned structured unavailable with original commit and restart-source-profile recovery. Corrected assertion verifies exact refusal, no success receipt, and saved unconfirmed receipt. No production change."
+  },
+  "openIndependentFinding": {
+    "severity": "P1",
+    "owner": "other coordinated GPT security reviewer",
+    "scope": "Standalone Backpack card/context serialization and asynchronous handoff after final read guard in2467",
+    "state": "reproduced by independent reviewer; narrow repair pending",
+    "thisBatchClosesFinding": false
+  },
+  "runtimeChanges": false,
+  "liveProviderCalls": 0,
+  "physicalDeviceCalls": 0,
+  "wholeRepositoryOrProductionAcceptance": false,
+  "fullSuite": "Prior416results395pass0fail21skip remains dated original scope. This batch separately qualifies20skipped cases; no fresh416-case combined run claimed.",
+  "repositoryIntegrity": {
+    "command": "python scripts/verify_repository.py",
+    "checks": 1149,
+    "failures": 0
+  },
+  "localEvidencePreparationCorrection": "Initial documentation write used the Windows default encoding and failed integrity. Current documents were rebuilt from exact HEAD UTF-8 content plus the new prefix; final mandatory verifier passed.",
+  "sourceRevision": "2467b62ff719e53aeafd200aff33a500ecf25cb9",
+  "scanner": {
+    "engine": "Gitleaks8.30.0",
+    "scope": "all15changedpayloads plus6expanded synthetic logs",
+    "findings": 0,
+    "newSuppressions": false,
+    "rulesChanged": false,
+    "initialFinding": "generic-api-key on public source revision2467 in apiBaseRevision field. Published branch verified; key renamed sourceRevision, identical visible revision preserved. No value removed or allowlist added."
+  }
+}

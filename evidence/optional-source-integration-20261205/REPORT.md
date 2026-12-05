@@ -1,0 +1,11 @@
+# Shared API optional source integration — December 5, 2026
+
+Twenty of the previous 21 optional source-dependent cases now have current local qualification. Three serial runs passed 36 tests without skips: owner startup/SDK 23, native SignMe/Creation 12, and one Code Monster integration containing 27 explicit journey checks. TypeScript passed. The tests use actual owning product modules, loopback HTTP/TCP, official SDK, disposable NTFS SQLite and injected model responses. No live model, payment, physical device, everyday service change or production acceptance.
+
+The Code Monster journey follows authenticated conversation through the shared client and compiler worker, saves results, reopens SQLite, proves exact replay does not redispatch, exercises pages, redacts configuration values, refuses revoked reads and rejects mixed source revisions. The initial run failed because the old test expected an exception while current Tevin supplies a structured source-change recovery. The repaired fixture checks the exact unavailable result, original commit, no successful stale-page receipt and saved unconfirmed recovery. Production code was unchanged. Both logs are retained.
+
+The original licensed integration corpus fixture was not located in the known checkouts; that one optional case remains unqualified in this batch. Historical proof is retained. The prior full416-result run is a separate dated result, not a new combined all-source run.
+
+**Independent P1 remains open:** the other coordinated reviewer reproduced a later serialization/async publication hole in standalone Backpack card/context responses on immutable2467. That reviewer owns the narrow repair. These integration checks do not close that finding or qualify canonical source adoption. Canonical API remains a917 and the normal Tevin service remains unchanged during the other GPT's joined release gate.
+
+Exact commands, source revisions, test hashes, results and scope are in verification.json. Real-integration.json contains the 27 journey names. Compressed logs retain both failure and final runs. Original48queue IDs,169baseline inventory and whole ecosystem obligations are preserved. Context task/memory paging, source adoption, remote growth observation and provider/device/production acceptance remain open.
